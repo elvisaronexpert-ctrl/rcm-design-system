@@ -1,0 +1,6 @@
+{
+  "routes": [
+    { "src": "/", "dest": "/brand-design-system.html" },
+    { "src": "/(.*)", "dest": "/$1" }
+  ]
+}

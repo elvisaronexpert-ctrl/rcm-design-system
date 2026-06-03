@@ -1483,24 +1483,152 @@ body {
 .doc-do p, .doc-dont p { font-size:var(--text-sm); color:var(--color-text-muted); line-height:var(--leading-relaxed); }
 .doc-do code, .doc-dont code { font-family:monospace; font-size:12px; display:block; padding:var(--space-3); background:rgba(0,0,0,0.04); border-radius:var(--radius-sm); margin-top:var(--space-3); white-space:pre; overflow-x:auto; }
 
+/* ── Hamburger button (mobile only) ── */
+.sidebar-toggle {
+  display: none;
+  position: fixed;
+  bottom: var(--space-5);
+  right: var(--space-5);
+  z-index: 500;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  border: none;
+  cursor: pointer;
+  align-items: center; justify-content: center;
+  box-shadow: var(--shadow-xl);
+  transition: background 0.2s, transform 0.2s;
+}
+.sidebar-toggle:hover { background: var(--color-primary-dark); transform: scale(1.06); }
+.sidebar-toggle svg { display: block; }
+
+/* Mobile overlay behind sidebar */
+.sidebar-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(24,14,7,0.55);
+  backdrop-filter: blur(4px);
+  z-index: 498;
+}
+.sidebar-overlay.open { display: block; }
+
+/* ── Tablet (641–900px) ── */
 @media (max-width: 900px) {
   .layout { grid-template-columns: 1fr; }
-  .sidebar { display: none; }
-  .main-content { padding: var(--space-6); }
+  .sidebar {
+    position: fixed; top: 0; left: -260px; height: 100%;
+    width: 250px; z-index: 499;
+    transition: left 0.3s cubic-bezier(0,0,0.2,1);
+    box-shadow: none;
+  }
+  .sidebar.open { left: 0; box-shadow: var(--shadow-2xl); }
+  .sidebar-toggle { display: flex; }
+  .main-content { padding: var(--space-8) var(--space-6); }
+  .site-header { padding: var(--space-5) var(--space-6); }
+  .header-logo-img { height: 52px; }
+
   .weights-grid { grid-template-columns: 1fr 1fr; }
   .personality-grid { grid-template-columns: 1fr; }
   .grid-2 { grid-template-columns: 1fr; }
-  .grid-3 { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: 1fr 1fr; }
   .kpi-grid { grid-template-columns: 1fr 1fr; }
   .pricing-grid { grid-template-columns: 1fr; }
   .cta-banner { flex-direction: column; }
-  .cta-side { flex-direction: row; }
+  .cta-side { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  .doc-grid-2 { grid-template-columns: 1fr; }
+  .doc-grid-3 { grid-template-columns: 1fr 1fr; }
+  .doc-do-dont { grid-template-columns: 1fr; }
+  .doc-cl-entry { flex-direction: column; gap: var(--space-3); }
+
+  .hero-demo { min-height: 480px; }
+  .hero-body { padding: var(--space-10); }
+  .hero-title { font-size: clamp(22px, 4vw, 36px); }
+
+  .doc-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .code-block { overflow-x: auto; }
+  .nav-demo { overflow-x: auto; }
+}
+
+/* ── Mobile (≤ 640px) ── */
+@media (max-width: 640px) {
+  .site-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-4);
+  }
+  .header-logo-img { height: 40px; }
+  .header-meta { margin-left: 0; gap: var(--space-2); }
+  .meta-badge { font-size: 10px; padding: 2px 8px; }
+
+  .main-content { padding: var(--space-5) var(--space-4); }
+  .ds-section { padding: var(--space-8) 0; }
+
+  .grid-3 { grid-template-columns: 1fr; }
+  .doc-grid-3 { grid-template-columns: 1fr; }
+  .kpi-grid { grid-template-columns: 1fr; }
+  .weights-grid { grid-template-columns: 1fr; }
+  .g-grid { grid-template-columns: 1fr 1fr; }
+
+  .hero-demo { min-height: 420px; border-radius: var(--radius-lg); }
+  .hero-body { padding: var(--space-6); max-width: 100%; }
+  .hero-title { font-size: clamp(20px, 6vw, 30px); line-height: 1.2; }
+  .hero-sub { font-size: var(--text-sm); }
+  .hero-actions { flex-direction: column; gap: var(--space-2); }
+  .hero-actions .btn { width: 100%; text-align: center; }
+
+  .section-header { flex-wrap: wrap; gap: var(--space-2); }
+  .section-desc { width: 100%; }
+
+  .card { padding: var(--space-5); }
+  .modal-demo { min-height: 260px; padding: var(--space-5); }
+  .modal-box { padding: var(--space-5); }
+  .cta-banner { padding: var(--space-8) var(--space-5); }
+  .cta-title { font-size: var(--text-2xl); }
+  .cta-side { gap: var(--space-2); }
+  .cta-stat { padding: var(--space-3); }
+  .cta-stat-val { font-size: var(--text-2xl); }
+
+  .pricing-card { padding: var(--space-6); }
+  .pricing-amount { font-size: var(--text-4xl); }
+
+  .doc-hero { padding: var(--space-7) var(--space-5); }
+  .doc-hero-title { font-size: var(--text-2xl); }
+  .doc-hero-sub { font-size: var(--text-sm); }
+  .doc-hero-badges { gap: var(--space-1); }
+
+  .doc-table th, .doc-table td { padding: var(--space-2) var(--space-3); font-size: 12px; }
+  .doc-do code { font-size: 11px; }
+  .doc-dont code { font-size: 11px; }
+  .doc-steps { gap: var(--space-4); }
+
+  .pipeline-board { gap: var(--space-2); }
+  .pipeline-col { min-width: 160px; }
+  .tl-item { gap: var(--space-3); }
+
+  .nav-demo-links { gap: 0; }
+  .nav-demo-link { padding: var(--space-2) var(--space-3); font-size: var(--text-xs); }
+  .nav-demo-actions { gap: var(--space-2); }
+  .nav-demo-actions .btn { padding: var(--space-2) var(--space-3); font-size: var(--text-xs); }
+
+  .tab-list { overflow-x: auto; flex-wrap: nowrap; }
+  .tab { white-space: nowrap; }
+
+  .code-block pre { font-size: 11px; }
 }
 </style>
 </head>
 <body>
 
 <div class="layout">
+
+<!-- Mobile sidebar overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- Hamburger toggle (mobile) -->
+<button class="sidebar-toggle" id="sidebarToggle" aria-label="Abrir menu de navegação">
+  <svg id="menuIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#180E07" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
 
 <!-- ── HEADER ── -->
 <header class="site-header">
@@ -1513,7 +1641,7 @@ body {
     <span class="meta-badge">105 Tokens</span>
     <span class="meta-badge">Sharp Sans</span>
     <span class="meta-badge">Premium · Formal</span>
-    <span class="meta-badge">v1.0 · 2026</span>
+    <span class="meta-badge">v1.2 · 2026</span>
   </div>
 </header>
 
@@ -3197,7 +3325,7 @@ body {
 
     <!-- Hero da doc -->
     <div class="doc-hero">
-      <div class="doc-hero-label">RCM Design System · v1.0 · 2026</div>
+      <div class="doc-hero-label">RCM Design System · v1.2 · 2026</div>
       <div class="doc-hero-title">Guia do Desenvolvedor</div>
       <div class="doc-hero-sub">Tudo que você precisa para implementar o Design System RCM com consistência em qualquer stack — tokens, componentes, animações e convenções de código.</div>
       <div class="doc-hero-badges">
@@ -3861,6 +3989,39 @@ navItems.forEach(item => {
     }
   });
 });
+
+// Mobile sidebar toggle
+(function () {
+  var toggle   = document.getElementById('sidebarToggle');
+  var sidebar  = document.querySelector('.sidebar');
+  var overlay  = document.getElementById('sidebarOverlay');
+  var closeIcon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#180E07" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+  var openIcon  = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#180E07" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>';
+  if (!toggle || !sidebar || !overlay) return;
+  function openSidebar() {
+    sidebar.classList.add('open');
+    overlay.classList.add('open');
+    toggle.innerHTML = closeIcon;
+    toggle.setAttribute('aria-label', 'Fechar menu');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSidebar() {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('open');
+    toggle.innerHTML = openIcon;
+    toggle.setAttribute('aria-label', 'Abrir menu de navegação');
+    document.body.style.overflow = '';
+  }
+  toggle.addEventListener('click', function () {
+    sidebar.classList.contains('open') ? closeSidebar() : openSidebar();
+  });
+  overlay.addEventListener('click', closeSidebar);
+  sidebar.querySelectorAll('.nav-item').forEach(function (link) {
+    link.addEventListener('click', function () {
+      if (window.innerWidth <= 900) closeSidebar();
+    });
+  });
+})();
 
 // Hero entrance animation — IntersectionObserver triggers .hero-visible when section enters viewport
 // NOTE: no prefers-reduced-motion gate so the animation always plays in this design-system demo

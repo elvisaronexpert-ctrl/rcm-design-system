@@ -1,0 +1,53 @@
+# Ignorar tudo por padrão, incluir apenas o necessário para o design system
+*.ai
+*.fig
+*.pptx
+*.docx
+*.pdf
+*.mp4
+*.mov
+*.tmp
+~*.tmp
+
+# Backups
+brand-design-system.backup-*.html
+brand-design-system.md
+
+# Fotos de stock
+*unsplash*
+*piwnicki*
+*czerwinski*
+*oroni*
+*swinnen*
+Fotos/
+
+# Outros arquivos pesados soltos
+Apresentação/
+Apresentação RCM.pptx
+Briefing_Marca_RCM.pdf
+LP RCM.mp4
+copy_*.mov
+Desktop.png
+ComparisonTable.png
+Hero Section.jpg
+Hero Section.png
+Fundo RCM 01.png
+Fundo RCM 02.png
+operacao_1.png
+marek-piwnicki-*.jpg
+pawel-czerwinski-*.jpg
+philip-oroni-*.jpg
+tom-swinnen-*.jpg
+wesfly-*.jpg
+Cartão de Visita*
+Simbolo.ai
+Timbrado RCM.*
+Slide 16_9*
+1x/
+
+# Git e cache
+.git/
+.gitignore
+
+# Node
+node_modules/
