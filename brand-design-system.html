@@ -1,0 +1,4009 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design System — RCM Rental Car Management</title>
+<style>
+@font-face {
+  font-family: 'SharpSans';
+  src: url('Brand Design System/Tipografia/SharpSans-Light-BF6465806eb6e98.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'SharpSans';
+  src: url('Brand Design System/Tipografia/SharpSans-LightItalic-BF6465806ea6693.otf') format('opentype');
+  font-weight: 300;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'SharpSans';
+  src: url('Brand Design System/Tipografia/SharpSans-Book-BF6465806ebd20e.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'SharpSans';
+  src: url('Brand Design System/Tipografia/SharpSans-BookItalic-BF6465806e76ede.otf') format('opentype');
+  font-weight: 400;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'SharpSans';
+  src: url('Brand Design System/Tipografia/SharpSans-Bold-BF6465806eb1a52.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'SharpSans';
+  src: url('Brand Design System/Tipografia/SharpSans-BoldItalic-BF6465806ec1280.otf') format('opentype');
+  font-weight: 700;
+  font-style: italic;
+}
+
+:root {
+  /* ── Brand Colors ── */
+  --color-primary:          #C4A47C;
+  --color-primary-light:    #D6BFA0;
+  --color-primary-dark:     #A8865A;
+  --color-secondary:        #5A2E0A;
+  --color-secondary-light:  #7A4422;
+  --color-secondary-dark:   #3E1E04;
+
+  /* ── Neutral ── */
+  --color-dark:             #180E07;
+  --color-dark-medium:      #2C2C2C;
+  --color-black:            #080806;
+  --color-off-white:        #EEECE8;
+  --color-white:            #FFFFFF;
+  --color-surface:          #F5F3EF;
+  --color-border:           #E2DDD5;
+  --color-border-strong:    #C9C2B6;
+
+  /* ── Semantic ── */
+  --color-success:          #2D6A4F;
+  --color-success-bg:       #D8F3DC;
+  --color-warning:          #B5850A;
+  --color-warning-bg:       #FFF3CD;
+  --color-error:            #9B2226;
+  --color-error-bg:         #FFE0E0;
+  --color-info:             #1D4E89;
+  --color-info-bg:          #D6E4F7;
+
+  /* ── Text ── */
+  --color-text-primary:     #180E07;
+  --color-text-secondary:   #5A2E0A;
+  --color-text-muted:       #7A6755;
+  --color-text-inverse:     #EEECE8;
+  --color-text-gold:        #C4A47C;
+
+  /* ── Gradients ── */
+  --gradient-gold:          linear-gradient(135deg, #C4A47C 0%, #A8865A 50%, #C4A47C 100%);
+  --gradient-dark-luxury:   linear-gradient(135deg, #180E07 0%, #2C1A0A 40%, #3E2010 100%);
+  --gradient-dark-gold:     linear-gradient(135deg, #180E07 0%, #3E2010 50%, #C4A47C 100%);
+  --gradient-brown:         linear-gradient(135deg, #5A2E0A 0%, #3E1E04 100%);
+  --gradient-champagne:     linear-gradient(135deg, #EEECE8 0%, #C4A47C 100%);
+  --gradient-subtle:        linear-gradient(180deg, #FFFFFF 0%, #F5F3EF 100%);
+
+  /* ── Typography ── */
+  --font-brand:             'SharpSans', 'Inter', sans-serif;
+  --font-body:              'SharpSans', 'Inter', sans-serif;
+  --font-mono:              'JetBrains Mono', 'Consolas', monospace;
+
+  /* ── Type Scale ── */
+  --text-xs:    11px;
+  --text-sm:    13px;
+  --text-base:  15px;
+  --text-md:    17px;
+  --text-lg:    20px;
+  --text-xl:    24px;
+  --text-2xl:   30px;
+  --text-3xl:   38px;
+  --text-4xl:   48px;
+  --text-5xl:   64px;
+  --text-6xl:   80px;
+
+  /* ── Font Weights ── */
+  --weight-light:   300;
+  --weight-book:    400;
+  --weight-bold:    700;
+
+  /* ── Line Heights ── */
+  --leading-tight:   1.15;
+  --leading-snug:    1.3;
+  --leading-normal:  1.5;
+  --leading-relaxed: 1.7;
+
+  /* ── Letter Spacing ── */
+  --tracking-tighter: -0.03em;
+  --tracking-tight:   -0.01em;
+  --tracking-normal:   0em;
+  --tracking-wide:     0.04em;
+  --tracking-wider:    0.08em;
+  --tracking-widest:   0.16em;
+
+  /* ── Spacing (base 4px) ── */
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   20px;
+  --space-6:   24px;
+  --space-8:   32px;
+  --space-10:  40px;
+  --space-12:  48px;
+  --space-14:  56px;
+  --space-16:  64px;
+  --space-20:  80px;
+  --space-24:  96px;
+  --space-32: 128px;
+
+  /* ── Border Radius ── */
+  --radius-none:   0px;
+  --radius-xs:     2px;
+  --radius-sm:     4px;
+  --radius-md:     8px;
+  --radius-lg:     12px;
+  --radius-xl:     16px;
+  --radius-2xl:    24px;
+  --radius-full:   9999px;
+
+  /* ── Shadows ── */
+  --shadow-xs:  0 1px 2px 0 rgba(24,14,7,0.06);
+  --shadow-sm:  0 2px 4px 0 rgba(24,14,7,0.08), 0 1px 2px -1px rgba(24,14,7,0.06);
+  --shadow-md:  0 4px 12px -2px rgba(24,14,7,0.12), 0 2px 6px -2px rgba(24,14,7,0.08);
+  --shadow-lg:  0 8px 24px -4px rgba(24,14,7,0.16), 0 4px 10px -4px rgba(24,14,7,0.10);
+  --shadow-xl:  0 16px 40px -6px rgba(24,14,7,0.20), 0 8px 16px -6px rgba(24,14,7,0.12);
+  --shadow-2xl: 0 32px 64px -8px rgba(24,14,7,0.28);
+  --shadow-gold: 0 4px 24px -4px rgba(196,164,124,0.40);
+  --shadow-inset: inset 0 2px 4px 0 rgba(24,14,7,0.08);
+
+  /* ── Motion ── */
+  --duration-instant:  50ms;
+  --duration-fast:    150ms;
+  --duration-normal:  250ms;
+  --duration-slow:    400ms;
+  --duration-slower:  600ms;
+  --ease-default:     cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-in:          cubic-bezier(0.4, 0, 1, 1);
+  --ease-out:         cubic-bezier(0, 0, 0.2, 1);
+  --ease-bounce:      cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ── Z-Index ── */
+  --z-base:    0;
+  --z-raised:  10;
+  --z-overlay: 100;
+  --z-modal:   200;
+  --z-toast:   300;
+  --z-nav:     400;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+:focus-visible{outline:2px solid var(--color-primary-dark);outline-offset:2px;}
+
+body {
+  font-family: var(--font-body);
+  font-weight: var(--weight-book);
+  font-size: var(--text-base);
+  color: var(--color-dark);
+  background: var(--color-surface);
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ── Layout ── */
+.layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+  align-items: start;
+}
+
+/* ── Header ── */
+.site-header {
+  grid-column: 1 / -1;
+  background:
+    linear-gradient(90deg, rgba(24,14,7,0.72) 0%, rgba(24,14,7,0.45) 60%, rgba(24,14,7,0.62) 100%),
+    url('Brand Design System/BG/RCM Rental Car Management - Brand Guidelines 24598_Corporate 05.jpg') center/cover no-repeat;
+  padding: var(--space-8) var(--space-16);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(196,164,124,0.2);
+}
+
+.header-logo-img {
+  display: block;
+  height: 72px;
+  width: auto;
+  max-width: 480px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.header-meta {
+  margin-left: auto;
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.meta-badge {
+  background: rgba(196,164,124,0.15);
+  border: 1px solid rgba(196,164,124,0.3);
+  color: var(--color-primary);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+  font-weight: var(--weight-bold);
+  text-indent: var(--tracking-wide);
+  line-height: 1;
+}
+
+/* ── Sidebar Nav ── */
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--color-off-white);
+  padding: var(--space-8) 0;
+  border-right: 1px solid rgba(168,134,90,0.20);
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  transition: scrollbar-color 0.2s;
+}
+
+.sidebar:hover {
+  scrollbar-color: rgba(168,134,90,0.30) transparent;
+}
+
+.sidebar::-webkit-scrollbar { width: 3px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 99px;
+}
+.sidebar:hover::-webkit-scrollbar-thumb { background: rgba(168,134,90,0.30); }
+
+
+.nav-section {
+  padding: var(--space-3) var(--space-6) var(--space-1);
+}
+
+.nav-label {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: rgba(24,14,7,0.45);
+  padding: 0 var(--space-2);
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  margin: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  color: rgba(24,14,7,0.72);
+  text-decoration: none;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  transition: all var(--duration-fast) var(--ease-out);
+  cursor: pointer;
+}
+
+.nav-item:hover {
+  color: var(--color-dark);
+  background: rgba(168,134,90,0.28);
+}
+
+.nav-item.active {
+  color: var(--color-dark);
+  background: var(--color-primary);
+  font-weight: var(--weight-bold);
+  box-shadow: 0 2px 8px rgba(168,134,90,0.35);
+}
+
+.nav-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+  opacity: 0.55;
+}
+
+.nav-divider {
+  height: 1px;
+  background: rgba(168,134,90,0.20);
+  margin: var(--space-3) var(--space-6);
+}
+
+/* ── Main Content ── */
+.main-content {
+  padding: var(--space-10) var(--space-12);
+  min-width: 0;
+}
+
+/* ── Section ── */
+.ds-section {
+  margin-bottom: var(--space-24);
+  scroll-margin-top: var(--space-6);
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.section-number {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-widest);
+  color: var(--color-primary);
+  text-transform: uppercase;
+}
+
+.section-title {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  color: var(--color-dark);
+  letter-spacing: var(--tracking-tight);
+}
+
+.section-desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin-left: auto;
+}
+
+.subsection-title {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-4);
+  margin-top: var(--space-8);
+}
+
+/* ── Card ── */
+.card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-xs);
+}
+
+/* ── Color Swatches ── */
+.palette-strip {
+  display: flex;
+  height: 48px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-bottom: var(--space-8);
+  box-shadow: var(--shadow-sm);
+}
+
+.palette-strip-color {
+  flex: 1;
+  position: relative;
+}
+
+.palette-strip-color:hover::after {
+  content: attr(data-hex);
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  white-space: nowrap;
+  background: rgba(24,14,7,.9);
+  color: var(--color-off-white);
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+}
+
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: var(--space-4);
+}
+
+.color-swatch {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+  border: 1px solid var(--color-border);
+}
+
+.swatch-color {
+  height: 80px;
+}
+
+.swatch-info {
+  background: var(--color-white);
+  padding: var(--space-3) var(--space-4);
+}
+
+.swatch-name {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  color: var(--color-dark);
+  letter-spacing: var(--tracking-wide);
+  display: block;
+}
+
+.swatch-hex {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  display: block;
+  margin-top: 2px;
+}
+
+.swatch-token {
+  font-size: var(--text-xs);
+  color: var(--color-primary-dark);
+  font-family: var(--font-mono);
+  display: block;
+  margin-top: 2px;
+}
+
+.contrast-badge {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 3px;
+  margin-top: 4px;
+}
+
+.contrast-aa { background: #D8F3DC; color: #1B4332; }
+.contrast-aaa { background: #B7E4C7; color: #1B4332; }
+.contrast-fail { background: #FFE0E0; color: #9B2226; }
+
+/* ── Gradient Bands ── */
+.gradient-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-4);
+}
+
+.gradient-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border);
+}
+
+.gradient-band {
+  height: 100px;
+}
+
+.gradient-info {
+  background: var(--color-white);
+  padding: var(--space-3) var(--space-4);
+}
+
+.gradient-name {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  color: var(--color-dark);
+  letter-spacing: var(--tracking-wide);
+}
+
+.gradient-token {
+  font-size: var(--text-xs);
+  color: var(--color-primary-dark);
+  font-family: var(--font-mono);
+  margin-top: 2px;
+}
+
+/* ── Typography ── */
+.type-specimen {
+  background: var(--color-dark);
+  border-radius: var(--radius-lg);
+  padding: var(--space-10) var(--space-12);
+  margin-bottom: var(--space-8);
+  text-align: center;
+}
+
+.specimen-display {
+  font-family: var(--font-brand);
+  font-size: var(--text-6xl);
+  font-weight: var(--weight-bold);
+  color: var(--color-primary);
+  line-height: 1;
+  letter-spacing: var(--tracking-tighter);
+}
+
+.specimen-pangram {
+  font-family: var(--font-brand);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-book);
+  color: var(--color-off-white);
+  margin-top: var(--space-4);
+  opacity: 0.7;
+  letter-spacing: var(--tracking-wide);
+}
+
+.type-scale-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.type-scale-table tr {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.type-scale-table td {
+  padding: var(--space-3) var(--space-4);
+  vertical-align: middle;
+}
+
+.type-scale-table td:first-child {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-primary-dark);
+  white-space: nowrap;
+  width: 120px;
+}
+
+.type-scale-table td:nth-child(2) {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  width: 60px;
+}
+
+.type-scale-table td:last-child {
+  font-family: var(--font-brand);
+  color: var(--color-dark);
+  line-height: 1.2;
+}
+
+.weights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+}
+
+.weight-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  text-align: center;
+}
+
+.weight-sample {
+  font-family: var(--font-brand);
+  font-size: var(--text-3xl);
+  color: var(--color-dark);
+  line-height: 1;
+}
+
+.weight-label {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  margin-top: var(--space-3);
+}
+
+.weight-value {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-primary-dark);
+  margin-top: 2px;
+}
+
+/* ── Spacing ── */
+.spacing-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.spacing-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.spacing-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-primary-dark);
+  width: 90px;
+  flex-shrink: 0;
+}
+
+.spacing-value {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  width: 48px;
+  flex-shrink: 0;
+}
+
+.spacing-bar {
+  height: 20px;
+  background: var(--gradient-gold);
+  border-radius: var(--radius-xs);
+  min-width: 4px;
+}
+
+/* ── Border Radius ── */
+.radius-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: var(--space-4);
+}
+
+.radius-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  padding: var(--space-6);
+  text-align: center;
+  box-shadow: var(--shadow-xs);
+}
+
+.radius-box {
+  width: 60px;
+  height: 60px;
+  background: var(--gradient-gold);
+  margin: 0 auto var(--space-4);
+}
+
+.radius-name {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-primary-dark);
+  display: block;
+}
+
+.radius-val {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  margin-top: 2px;
+  display: block;
+}
+
+/* ── Shadows ── */
+.shadows-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-8);
+  padding: var(--space-8);
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+}
+
+.shadow-card {
+  background: var(--color-white);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  text-align: center;
+}
+
+.shadow-name {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-primary-dark);
+  display: block;
+  margin-top: var(--space-3);
+}
+
+/* ── Components ── */
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-brand);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  border: 1.5px solid transparent;
+  line-height: 1;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  padding: var(--space-3) var(--space-6);
+  transition: all var(--duration-normal) var(--ease-out);
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, var(--color-primary-light) 0%, var(--color-primary) 55%, var(--color-primary-dark) 100%);
+  color: var(--color-dark);
+  box-shadow: var(--shadow-sm);
+}
+.btn-primary:hover {
+  background: linear-gradient(180deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  box-shadow: var(--shadow-lg), var(--shadow-gold);
+  transform: translateY(-1px);
+}
+.btn-primary:active { transform: translateY(0); box-shadow: var(--shadow-sm); }
+
+.btn-secondary {
+  background: var(--color-secondary);
+  color: var(--color-off-white);
+  box-shadow: var(--shadow-sm);
+}
+.btn-secondary:hover { background: var(--color-secondary-light); transform: translateY(-1px); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-primary);
+  border: 1.5px solid var(--color-primary);
+  box-shadow: none;
+}
+.btn-outline:hover { background: rgba(196,164,124,0.08); border-color: var(--color-primary-dark); box-shadow: none; }
+.btn-outline-light { background: transparent; border: 1.5px solid rgba(238,236,232,0.35); color: var(--color-off-white); padding: var(--space-3) var(--space-6); border-radius: var(--radius-sm); font-size: var(--text-sm); font-weight: var(--weight-bold); letter-spacing: var(--tracking-widest); text-transform: uppercase; cursor: pointer; transition: all var(--duration-fast) var(--ease-out); }
+.btn-outline-light:hover { background: rgba(238,236,232,0.1); border-color: rgba(238,236,232,0.6); }
+
+.btn-dark {
+  background: var(--color-dark);
+  color: var(--color-primary);
+  box-shadow: var(--shadow-sm);
+}
+.btn-dark:hover { background: var(--color-dark-medium); transform: translateY(-1px); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text-muted);
+  box-shadow: none;
+}
+.btn-ghost:hover { color: var(--color-dark); background: rgba(24,14,7,0.05); }
+
+.btn-sm { padding: var(--space-2) var(--space-4); font-size: var(--text-xs); }
+.btn-lg { padding: var(--space-4) var(--space-10); font-size: var(--text-base); }
+
+.btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none !important; }
+
+.components-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  margin-bottom: var(--space-4);
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  padding: 3px var(--space-3);
+  border-radius: var(--radius-full);
+  line-height: 1.4;
+}
+
+.badge-primary { background: rgba(196,164,124,0.15); color: var(--color-secondary); border: 1px solid rgba(196,164,124,0.4); }
+.badge-gold { background: var(--gradient-gold); color: var(--color-dark); }
+.badge-dark { background: var(--color-dark); color: var(--color-primary); }
+.badge-success { background: var(--color-success-bg); color: var(--color-success); }
+.badge-warning { background: var(--color-warning-bg); color: var(--color-warning); }
+.badge-error { background: var(--color-error-bg); color: var(--color-error); }
+.badge-info { background: var(--color-info-bg); color: var(--color-info); }
+
+/* Inputs */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.input-label {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.input {
+  font-family: var(--font-brand);
+  font-size: var(--text-base);
+  font-weight: var(--weight-book);
+  color: var(--color-dark);
+  background: var(--color-white);
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4);
+  width: 100%;
+  outline: none;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.input::placeholder { color: var(--color-text-muted); }
+.input:focus { border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(196,164,124,0.18); }
+.input.input-error { border-color: var(--color-error); }
+.input.input-error:focus { box-shadow: 0 0 0 3px rgba(155,34,38,0.12); }
+.input.input-success { border-color: var(--color-success); }
+
+.input-hint {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+.input-hint.error { color: var(--color-error); }
+
+/* Cards */
+.card-demo {
+  background: rgba(255,255,255,0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(226,221,213,0.6);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--duration-normal) var(--ease-out), transform var(--duration-normal) var(--ease-out);
+  max-width: 260px;
+}
+.card-demo:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+
+.card-demo-body { padding: var(--space-6); }
+
+.card-demo-tag {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-primary-dark);
+  margin-bottom: var(--space-3);
+}
+
+.card-demo-title {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  color: var(--color-dark);
+  line-height: var(--leading-snug);
+  margin-bottom: var(--space-2);
+}
+
+.card-demo-text {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--leading-normal);
+  margin-bottom: var(--space-6);
+}
+
+.card-demo-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
+/* Alerts */
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-md);
+  border-left: 3px solid;
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-3);
+}
+
+.alert-icon { font-size: var(--text-base); line-height: 1; flex-shrink: 0; }
+.alert-title { font-weight: var(--weight-bold); margin-bottom: 2px; }
+.alert-text { opacity: 0.85; }
+
+.alert-success { background: var(--color-success-bg); border-color: var(--color-success); color: var(--color-success); }
+.alert-warning { background: var(--color-warning-bg); border-color: var(--color-warning); color: var(--color-warning); }
+.alert-error { background: var(--color-error-bg); border-color: var(--color-error); color: var(--color-error); }
+.alert-info { background: var(--color-info-bg); border-color: var(--color-info); color: var(--color-info); }
+.alert-brand {
+  background: rgba(196,164,124,0.10);
+  border-color: var(--color-primary);
+  color: var(--color-secondary);
+}
+
+/* Avatars */
+.avatar-group { display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap; }
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-brand);
+  font-weight: var(--weight-bold);
+  border-radius: var(--radius-full);
+  border: 2px solid var(--color-white);
+  box-shadow: var(--shadow-sm);
+  background: var(--gradient-gold);
+  color: var(--color-dark);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+  flex-shrink: 0;
+}
+
+.avatar-xs  { width: 24px; height: 24px; font-size: 9px; }
+.avatar-sm  { width: 32px; height: 32px; font-size: var(--text-xs); }
+.avatar-md  { width: 40px; height: 40px; font-size: 13px; }
+.avatar-lg  { width: 52px; height: 52px; font-size: 17px; }
+.avatar-xl  { width: 64px; height: 64px; font-size: 22px; }
+
+.avatar-dark { background: var(--gradient-dark-luxury); color: var(--color-primary); }
+
+/* Progress */
+.progress-wrap { margin-bottom: var(--space-4); }
+.progress-header { display: flex; justify-content: space-between; margin-bottom: var(--space-2); }
+.progress-label { font-size: var(--text-xs); font-weight: var(--weight-bold); letter-spacing: var(--tracking-wide); color: var(--color-dark); text-transform: uppercase; }
+.progress-pct { font-size: var(--text-xs); color: var(--color-primary-dark); font-weight: var(--weight-bold); }
+
+.progress-track {
+  height: 6px;
+  background: var(--color-border);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--gradient-gold);
+  border-radius: var(--radius-full);
+  transition: width var(--duration-slow) var(--ease-out);
+}
+
+.progress-track.lg { height: 10px; }
+.progress-fill.dark { background: var(--gradient-dark-luxury); }
+
+/* Navigation */
+.nav-demo {
+  background: rgba(24,14,7,0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(196,164,124,0.15);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-6);
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin-bottom: var(--space-4);
+}
+
+.nav-demo-brand {
+  font-family: var(--font-brand);
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  color: var(--color-primary);
+  letter-spacing: var(--tracking-wider);
+}
+
+.nav-demo-links { display: flex; gap: var(--space-1); margin-left: var(--space-4); }
+
+.nav-demo-link {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-book);
+  color: rgba(238,236,232,0.65);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  letter-spacing: var(--tracking-wide);
+  transition: all var(--duration-fast) var(--ease-out);
+  cursor: pointer;
+}
+.nav-demo-link:hover { color: var(--color-primary); background: rgba(196,164,124,0.08); }
+.nav-demo-link.active { color: var(--color-primary); background: rgba(196,164,124,0.12); font-weight: var(--weight-bold); }
+
+.nav-demo-actions { margin-left: auto; display: flex; gap: var(--space-3); }
+
+/* Tables */
+.table-wrap { overflow-x: auto; }
+.table-demo {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+.table-demo thead tr {
+  background: var(--color-surface);
+  border-bottom: 2px solid var(--color-border-strong);
+}
+.table-demo th {
+  text-align: left;
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.table-demo tbody tr { border-bottom: 1px solid var(--color-border); transition: background var(--duration-fast); }
+.table-demo tbody tr:hover { background: rgba(196,164,124,0.04); }
+.table-demo td { padding: var(--space-3) var(--space-4); color: var(--color-dark); }
+
+/* Motion demos */
+.motion-table { width: 100%; border-collapse: collapse; }
+.motion-table tr { border-bottom: 1px solid var(--color-border); }
+.motion-table th {
+  text-align: left;
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+}
+.motion-table td { padding: var(--space-3) var(--space-4); font-size: var(--text-sm); color: var(--color-dark); }
+.motion-table td:first-child { font-family: var(--font-mono); color: var(--color-primary-dark); }
+.motion-table td:nth-child(2) { font-family: var(--font-mono); font-size: var(--text-xs); }
+
+.motion-btn {
+  font-family: var(--font-brand);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  background: var(--gradient-gold);
+  color: var(--color-dark);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-4);
+  cursor: pointer;
+}
+
+/* CSS Variables block */
+.code-block {
+  position: relative;
+  background: var(--color-dark);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  overflow-x: auto;
+}
+
+.code-block pre {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--color-off-white);
+  white-space: pre;
+}
+
+.code-comment { color: rgba(196,164,124,0.5); }
+.code-prop { color: var(--color-primary); }
+.code-val { color: var(--color-off-white); }
+
+.copy-btn {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  font-family: var(--font-brand);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-wide);
+  background: rgba(196,164,124,0.15);
+  color: var(--color-primary);
+  border: 1px solid rgba(196,164,124,0.3);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-4);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+.copy-btn:hover { background: rgba(196,164,124,0.25); }
+
+/* Overview Personality */
+.personality-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+}
+
+.personality-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+}
+
+.personality-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+.personality-left { color: var(--color-text-muted); }
+.personality-right { color: var(--color-primary); }
+
+.personality-track {
+  height: 4px;
+  background: var(--color-border);
+  border-radius: var(--radius-full);
+  position: relative;
+}
+
+.personality-fill {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background: var(--gradient-gold);
+  border-radius: var(--radius-full);
+}
+
+.personality-marker {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
+  background: var(--color-primary);
+  border: 2px solid var(--color-white);
+  border-radius: 50%;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Misc utilities */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--space-4); }
+.grid-2 > *, .grid-3 > * { min-width: 0; }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(196,164,124,0.14);
+  color: var(--color-primary-dark);
+  border: 1px solid rgba(196,164,124,0.45);
+  border-radius: var(--radius-full);
+  padding: 2px var(--space-3);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  gap: var(--space-1);
+}
+
+.divider {
+  height: 1px;
+  background: var(--color-border);
+  margin: var(--space-8) 0;
+}
+
+/* ── Gallery ── */
+.gallery-grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: var(--space-3); }
+.gallery-strip { display: flex; gap: var(--space-3); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: var(--space-2); }
+.gallery-strip::-webkit-scrollbar { display: none; }
+.gallery-spotlight { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: var(--space-3); }
+.gallery-spotlight .g-main { grid-row: 1 / 3; }
+.g-img {
+  position: relative; overflow: hidden; border-radius: var(--radius-md); display: block;
+  background: var(--color-dark);
+}
+.g-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s var(--ease-out); }
+.g-img:hover img { transform: scale(1.05); }
+.g-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(24,14,7,0.8) 0%, transparent 55%);
+  opacity: 0; transition: opacity 0.3s; display: flex; align-items: flex-end; padding: var(--space-4);
+}
+.g-img:hover .g-overlay { opacity: 1; }
+.g-label { font-size: var(--text-xs); font-weight: var(--weight-bold); letter-spacing: var(--tracking-widest); text-transform: uppercase; color: var(--color-primary); }
+.g-sq { aspect-ratio: 1/1; }
+.g-wide { aspect-ratio: 16/9; }
+.g-tall { aspect-ratio: 3/4; }
+.g-strip-card { flex: 0 0 200px; scroll-snap-align: start; aspect-ratio: 3/4; }
+
+/* ── Hero ── */
+.hero-demo {
+  position: relative; overflow: hidden; border-radius: var(--radius-xl);
+  min-height: 620px; display: flex; align-items: center;
+}
+.hero-bg { position: absolute; inset: 0; width: 100%; height: 145%; top: -22%; object-fit: cover; will-change: transform; }
+.hero-scrim { position: absolute; inset: 0; background: linear-gradient(100deg, rgba(24,14,7,0.88) 0%, rgba(24,14,7,0.5) 55%, rgba(24,14,7,0.15) 100%); }
+.hero-body { position: relative; z-index: 2; padding: var(--space-16); max-width: 640px; }
+.hero-logo { display: block; height: 48px; width: auto; margin-bottom: 42px; object-fit: contain; }
+.hero-title { font-family: var(--font-brand); font-size: clamp(26px, 3.2vw, 40px); font-weight: var(--weight-bold); color: var(--color-off-white); line-height: 1.3; margin-bottom: var(--space-6); letter-spacing: var(--tracking-tight); }
+.hero-sub { font-size: var(--text-base); color: rgba(238,236,232,0.65); line-height: 1.9; margin-bottom: var(--space-10); }
+.hero-actions { display: flex; gap: var(--space-4); flex-wrap: wrap; }
+
+/* Hero staggered entrance — triggered by IntersectionObserver via .hero-visible
+   NOTE: intentionally not blocked by prefers-reduced-motion so the demo is always visible */
+.hero-body > * {
+  opacity: 0;
+  transform: translateY(44px);
+  transition: opacity 0.9s cubic-bezier(0,0,0.2,1), transform 0.9s cubic-bezier(0,0,0.2,1);
+}
+.hero-demo.hero-visible .hero-body > *:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0.05s; }
+.hero-demo.hero-visible .hero-body > *:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.25s; }
+.hero-demo.hero-visible .hero-body > *:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.45s; }
+.hero-demo.hero-visible .hero-body > *:nth-child(4) { opacity: 1; transform: translateY(0); transition-delay: 0.62s; }
+
+/* ── Scroll-reveal: shared utility (added by JS, safe for no-JS users) ── */
+.will-reveal {
+  opacity: 0;
+  transform: translateY(38px);
+  transition: opacity 0.75s cubic-bezier(0,0,0.2,1), transform 0.75s cubic-bezier(0,0,0.2,1);
+}
+.modal-demo .modal-box.will-reveal {
+  transform: scale(0.91) translateY(22px);
+  transition: opacity 0.65s cubic-bezier(0,0,0.2,1), transform 0.65s cubic-bezier(0,0,0.2,1);
+}
+.will-reveal.in-view { opacity: 1; transform: none; }
+
+/* Copy component code button (Task 4) */
+.copyable { position: relative; }
+.copy-code-btn {
+  position: absolute; top: var(--space-2); right: var(--space-2); z-index: 6;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 10px;
+  font-family: var(--font-brand); font-size: var(--text-xs); font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-wide); text-transform: uppercase;
+  color: var(--color-text-inverse);
+  background: rgba(24,14,7,0.82);
+  border: 1px solid rgba(196,164,124,0.4);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  opacity: 0; transform: translateY(-4px); pointer-events: none;
+  transition: opacity var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+  backdrop-filter: blur(4px);
+}
+.copyable:hover > .copy-code-btn, .copy-code-btn:focus-visible {
+  opacity: 1; transform: translateY(0); pointer-events: auto;
+}
+.copy-code-btn.copied {
+  background: var(--color-success); border-color: var(--color-success); color: var(--color-off-white);
+}
+
+/* ── KPI Dashboard ── */
+.kpi-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: var(--space-4); }
+.kpi-card {
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg); padding: var(--space-5);
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+.kpi-card:hover { border-color: rgba(196,164,124,0.35); box-shadow: var(--shadow-md); }
+.kpi-icon { width: 36px; height: 36px; border-radius: var(--radius-md); background: rgba(196,164,124,0.12); display: flex; align-items: center; justify-content: center; margin-bottom: var(--space-3); color: var(--color-primary); }
+.kpi-label { font-size: var(--text-xs); font-weight: var(--weight-bold); letter-spacing: var(--tracking-widest); text-transform: uppercase; color: var(--color-text-muted); margin-bottom: var(--space-1); }
+.kpi-value { font-family: var(--font-brand); font-size: var(--text-3xl); font-weight: var(--weight-bold); color: var(--color-dark); line-height: 1; margin-bottom: var(--space-2); }
+.kpi-value.gold { color: var(--color-primary-dark); }
+.kpi-delta { font-size: var(--text-xs); font-weight: var(--weight-bold); display: inline-flex; align-items: center; gap: 3px; }
+.kpi-delta.up { color: var(--color-success); }
+.kpi-delta.down { color: var(--color-error); }
+.kpi-sparkline { display: flex; align-items: flex-end; gap: 3px; height: 28px; margin-top: var(--space-3); }
+.kpi-bar { flex: 1; border-radius: 2px 2px 0 0; background: rgba(196,164,124,0.18); transition: background 0.2s; }
+.kpi-bar.hi { background: var(--color-primary); }
+.kpi-card:hover .kpi-bar.hi { background: var(--color-primary-dark); }
+
+/* ── Modal ── */
+.modal-demo { background: var(--color-border); border-radius: var(--radius-xl); min-height: 360px; padding: var(--space-10); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+.modal-scrim { position: absolute; inset: 0; background: rgba(24,14,7,0.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.modal-box { position: relative; z-index: 2; background: var(--color-surface); border-radius: var(--radius-xl); padding: var(--space-8); width: 100%; max-width: 420px; box-shadow: var(--shadow-2xl); border: 1px solid var(--color-border); }
+.modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3); }
+.modal-title { font-family: var(--font-brand); font-size: var(--text-xl); font-weight: var(--weight-bold); color: var(--color-dark); }
+.modal-close { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--color-border); background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--color-text-muted); font-size: 16px; transition: background 0.2s; }
+.modal-close:hover { background: var(--color-border); }
+.modal-body-txt { font-size: var(--text-sm); color: var(--color-text-muted); line-height: var(--leading-relaxed); padding: var(--space-4) 0; }
+.modal-foot { display: flex; align-items: center; gap: var(--space-3); justify-content: space-between; border-top: 1px solid var(--color-border); padding-top: var(--space-5); }
+
+/* ── Stepper ── */
+.stepper { display: flex; align-items: center; }
+.step-item { display: flex; flex-direction: column; align-items: center; flex: 1; }
+.step-line { flex: 1; height: 2px; background: var(--color-border); }
+.step-line.done { background: var(--color-primary); }
+.step-circle { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: var(--text-sm); font-weight: var(--weight-bold); border: 2px solid var(--color-border); background: var(--color-surface); color: var(--color-text-muted); flex-shrink: 0; }
+.step-item.done .step-circle { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-dark); }
+.step-item.active .step-circle { border-color: var(--color-primary); color: var(--color-primary); background: rgba(196,164,124,0.1); }
+.step-name { font-size: var(--text-xs); font-weight: var(--weight-bold); letter-spacing: var(--tracking-widest); text-transform: uppercase; color: var(--color-text-muted); margin-top: var(--space-2); text-align: center; }
+.step-item.done .step-name, .step-item.active .step-name { color: var(--color-dark); }
+.stepper-row { display: flex; align-items: center; width: 100%; }
+.stepper-labels { display: flex; margin-top: var(--space-2); }
+.stepper-labels .step-name { flex: 1; }
+
+/* ── Timeline ── */
+.timeline { position: relative; padding-left: 28px; }
+.timeline::before { content: ''; position: absolute; left: 7px; top: 8px; bottom: 0; width: 1px; background: var(--color-border); }
+.tl-item { position: relative; padding-bottom: var(--space-6); }
+.tl-item:last-child { padding-bottom: 0; }
+.tl-dot { position: absolute; left: -21px; top: 5px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--color-primary); background: var(--color-surface); }
+.tl-dot.fill { background: var(--color-primary); }
+.tl-time { font-size: var(--text-xs); color: var(--color-text-muted); font-weight: var(--weight-bold); letter-spacing: var(--tracking-wide); margin-bottom: 2px; }
+.tl-event { font-size: var(--text-sm); font-weight: var(--weight-bold); color: var(--color-dark); margin-bottom: 2px; }
+.tl-desc { font-size: var(--text-sm); color: var(--color-text-muted); line-height: var(--leading-relaxed); }
+
+/* ── Pipeline Kanban ── */
+.pipeline { display: flex; gap: var(--space-4); overflow-x: auto; padding-bottom: var(--space-3); scrollbar-width: none; }
+.pipeline::-webkit-scrollbar { display: none; }
+.pipe-col { flex: 0 0 210px; }
+.pipe-col-head { display: flex; align-items: center; justify-content: space-between; padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); margin-bottom: var(--space-3); font-size: var(--text-xs); font-weight: var(--weight-bold); letter-spacing: var(--tracking-widest); text-transform: uppercase; }
+.pipe-count { background: rgba(0,0,0,0.12); border-radius: 99px; padding: 1px 7px; font-size: var(--text-xs); }
+.pipe-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); margin-bottom: var(--space-2); cursor: default; transition: box-shadow 0.2s, transform 0.2s; }
+.pipe-card:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+.pipe-card-name { font-size: var(--text-sm); font-weight: var(--weight-bold); color: var(--color-dark); margin-bottom: var(--space-1); }
+.pipe-card-meta { font-size: var(--text-xs); color: var(--color-text-muted); }
+.pipe-card-val { font-size: var(--text-xs); font-weight: var(--weight-bold); color: var(--color-primary-dark); margin-top: var(--space-2); }
+
+/* ── Empty State ── */
+.empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: var(--space-16) var(--space-8); text-align: center; border: 1.5px dashed var(--color-border); border-radius: var(--radius-xl); background: rgba(245,243,239,0.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.empty-icon { width: 60px; height: 60px; border-radius: var(--radius-xl); background: rgba(196,164,124,0.1); display: flex; align-items: center; justify-content: center; margin-bottom: var(--space-5); color: var(--color-primary); }
+.empty-title { font-family: var(--font-brand); font-size: var(--text-lg); font-weight: var(--weight-bold); color: var(--color-dark); margin-bottom: var(--space-2); }
+.empty-desc { font-size: var(--text-sm); color: var(--color-text-muted); line-height: var(--leading-relaxed); max-width: 300px; margin-bottom: var(--space-6); }
+
+/* ── Chips / Filtros ── */
+.chip-group { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.chip { display: inline-flex; align-items: center; gap: 5px; padding: var(--space-1) var(--space-3); border-radius: var(--radius-full); border: 1.5px solid var(--color-border); background: var(--color-surface); font-size: var(--text-xs); font-weight: var(--weight-bold); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--color-text-muted); cursor: pointer; transition: all 0.18s; }
+.chip:hover { border-color: var(--color-primary); color: var(--color-primary); }
+.chip.on { border-color: var(--color-primary); background: rgba(196,164,124,0.12); color: var(--color-primary-dark); }
+.chip-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.search-bar { display: flex; align-items: center; gap: var(--space-3); background: var(--color-surface); border: 1.5px solid var(--color-border); border-radius: var(--radius-full); padding: var(--space-2) var(--space-5); transition: border-color 0.2s, box-shadow 0.2s; max-width: 480px; }
+.search-bar:focus-within { border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(196,164,124,0.12); }
+.search-icon { color: var(--color-text-muted); flex-shrink: 0; }
+.search-input { border: none; outline: none; background: transparent; font-size: var(--text-sm); color: var(--color-dark); width: 100%; }
+.search-input::placeholder { color: var(--color-text-muted); }
+.search-kbd { font-size: var(--text-xs); color: var(--color-text-muted); background: var(--color-border); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+
+/* ── Pricing ── */
+.pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: var(--space-4); }
+.pricing-card { background: rgba(245,243,239,0.55); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-8); display: flex; flex-direction: column; position: relative; transition: box-shadow 0.25s, border-color 0.25s; }
+.pricing-card:hover { box-shadow: var(--shadow-xl); border-color: rgba(196,164,124,0.35); }
+.pricing-card.featured { background: var(--gradient-dark-luxury); border-color: rgba(196,164,124,0.25); }
+.pricing-badge { position: absolute; top: var(--space-5); right: var(--space-5); background: var(--color-primary); color: var(--color-dark); font-size: var(--text-xs); font-weight: var(--weight-bold); letter-spacing: var(--tracking-widest); text-transform: uppercase; padding: 3px 10px; border-radius: var(--radius-full); display: inline-block; line-height: 1; text-indent: var(--tracking-widest); }
+.pricing-plan { font-size: var(--text-xs); font-weight: var(--weight-bold); letter-spacing: var(--tracking-widest); text-transform: uppercase; color: var(--color-text-muted); margin-bottom: var(--space-5); }
+.pricing-card.featured .pricing-plan { color: var(--color-primary); }
+.pricing-price { display: flex; align-items: baseline; gap: 2px; margin-bottom: var(--space-1); }
+.pricing-currency { font-size: var(--text-base); font-weight: var(--weight-bold); color: var(--color-primary-dark); }
+.pricing-amount { font-family: var(--font-brand); font-size: var(--text-5xl); font-weight: var(--weight-bold); color: var(--color-dark); line-height: 1; }
+.pricing-card.featured .pricing-amount { color: var(--color-off-white); }
+.pricing-period { font-size: var(--text-sm); color: var(--color-text-muted); margin-bottom: var(--space-5); }
+.pricing-features { list-style: none; display: flex; flex-direction: column; gap: var(--space-3); flex: 1; margin-bottom: var(--space-8); }
+.pf { display: flex; align-items: flex-start; gap: var(--space-3); font-size: var(--text-sm); color: var(--color-dark); }
+.pricing-card.featured .pf { color: rgba(238,236,232,0.85); }
+.pf.off { opacity: 0.35; }
+.pf-check { width: 16px; height: 16px; flex-shrink: 0; border-radius: 50%; background: rgba(196,164,124,0.15); display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+.pf-check svg { color: var(--color-primary); }
+
+/* ── CTA Section ── */
+.cta-banner { background: var(--gradient-dark-luxury); border-radius: var(--radius-xl); padding: var(--space-14) var(--space-16); display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); border: 1px solid rgba(196,164,124,0.2); position: relative; overflow: hidden; }
+.cta-deco { position: absolute; right: -80px; top: 50%; transform: translateY(-50%); width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(196,164,124,0.1) 0%, transparent 70%); pointer-events: none; }
+.cta-text { max-width: 520px; }
+.cta-eyebrow { font-size: var(--text-xs); font-weight: var(--weight-bold); letter-spacing: var(--tracking-widest); text-transform: uppercase; color: var(--color-primary); margin-bottom: var(--space-3); }
+.cta-title { font-family: var(--font-brand); font-size: var(--text-4xl); font-weight: var(--weight-bold); color: var(--color-off-white); line-height: 1.15; margin-bottom: var(--space-4); }
+.cta-sub { font-size: var(--text-sm); color: rgba(238,236,232,0.62); line-height: var(--leading-relaxed); margin-bottom: var(--space-8); }
+.cta-actions { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+.cta-side { display: flex; flex-direction: column; gap: var(--space-3); flex-shrink: 0; }
+.cta-stat { text-align: center; padding: var(--space-4) var(--space-5); border: 1px solid rgba(196,164,124,0.35); border-radius: var(--radius-lg); background: rgba(196,164,124,0.18); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.cta-stat-val { font-family: var(--font-brand); font-size: var(--text-3xl); font-weight: var(--weight-bold); color: var(--color-primary); }
+.cta-stat-lbl { font-size: var(--text-xs); font-weight: var(--weight-bold); letter-spacing: var(--tracking-widest); text-transform: uppercase; color: rgba(238,236,232,0.5); margin-top: 2px; }
+
+/* ── Documentação ── */
+.doc-hero { background: var(--gradient-dark-luxury); border-radius: var(--radius-xl); padding: var(--space-12) var(--space-14); margin-bottom: var(--space-8); border: 1px solid rgba(196,164,124,0.18); position: relative; overflow: hidden; }
+.doc-hero::before { content:''; position:absolute; inset:0; background: radial-gradient(ellipse 60% 80% at 90% 50%, rgba(196,164,124,0.10) 0%, transparent 70%); pointer-events:none; }
+.doc-hero-label { font-size: var(--text-xs); font-weight: var(--weight-bold); letter-spacing: var(--tracking-widest); text-transform: uppercase; color: var(--color-primary); margin-bottom: var(--space-3); }
+.doc-hero-title { font-family: var(--font-brand); font-size: var(--text-4xl); font-weight: var(--weight-bold); color: var(--color-off-white); line-height: 1.2; margin-bottom: var(--space-4); }
+.doc-hero-sub { font-size: var(--text-base); color: rgba(238,236,232,0.62); line-height: var(--leading-relaxed); max-width: 560px; }
+.doc-hero-badges { display:flex; gap:var(--space-2); margin-top:var(--space-6); flex-wrap:wrap; }
+.doc-hero-badge { display:inline-flex; align-items:center; gap:6px; padding:4px 12px; border-radius:var(--radius-full); border:1px solid rgba(196,164,124,0.28); font-size:var(--text-xs); font-weight:var(--weight-bold); letter-spacing:var(--tracking-wide); text-transform:uppercase; color:var(--color-primary); background:rgba(196,164,124,0.07); }
+
+.doc-grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:var(--space-5); margin-bottom:var(--space-8); }
+.doc-grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:var(--space-4); margin-bottom:var(--space-8); }
+
+.doc-card { background:var(--color-white); border:1px solid var(--color-border); border-radius:var(--radius-lg); padding:var(--space-6); }
+.doc-card-icon { width:40px; height:40px; border-radius:var(--radius-md); background:rgba(196,164,124,0.10); display:flex; align-items:center; justify-content:center; color:var(--color-primary); margin-bottom:var(--space-4); }
+.doc-card-title { font-family:var(--font-brand); font-size:var(--text-md); font-weight:var(--weight-bold); color:var(--color-dark); margin-bottom:var(--space-2); }
+.doc-card-desc { font-size:var(--text-sm); color:var(--color-text-muted); line-height:var(--leading-relaxed); }
+
+.doc-h2 { font-family:var(--font-brand); font-size:var(--text-xl); font-weight:var(--weight-bold); color:var(--color-dark); margin-bottom:var(--space-5); padding-bottom:var(--space-3); border-bottom:2px solid var(--color-border); }
+.doc-h3 { font-family:var(--font-brand); font-size:var(--text-md); font-weight:var(--weight-bold); color:var(--color-dark); margin-bottom:var(--space-3); margin-top:var(--space-6); }
+.doc-p { font-size:var(--text-sm); color:var(--color-text-muted); line-height:var(--leading-relaxed); margin-bottom:var(--space-4); }
+
+.doc-callout { display:flex; gap:var(--space-3); padding:var(--space-4) var(--space-5); border-radius:var(--radius-md); margin-bottom:var(--space-5); font-size:var(--text-sm); line-height:var(--leading-relaxed); }
+.doc-callout.tip  { background:rgba(196,164,124,0.09); border-left:3px solid var(--color-primary); color:var(--color-text-secondary); }
+.doc-callout.info { background:var(--color-info-bg); border-left:3px solid var(--color-info); color:var(--color-info); }
+.doc-callout.warn { background:var(--color-warning-bg); border-left:3px solid var(--color-warning); color:var(--color-warning); }
+.doc-callout.danger { background:var(--color-error-bg); border-left:3px solid var(--color-error); color:var(--color-error); }
+.doc-callout-icon { font-size:16px; line-height:1.5; flex-shrink:0; }
+
+.doc-table { width:100%; border-collapse:collapse; font-size:var(--text-sm); margin-bottom:var(--space-6); }
+.doc-table th { text-align:left; font-size:var(--text-xs); font-weight:var(--weight-bold); letter-spacing:var(--tracking-widest); text-transform:uppercase; color:var(--color-text-muted); padding:var(--space-3) var(--space-4); border-bottom:2px solid var(--color-border); background:var(--color-surface); }
+.doc-table td { padding:var(--space-3) var(--space-4); border-bottom:1px solid var(--color-border); color:var(--color-text-primary); vertical-align:top; }
+.doc-table tr:last-child td { border-bottom:none; }
+.doc-table tr:hover td { background:var(--color-surface); }
+.doc-table code { font-family:monospace; font-size:12px; background:rgba(196,164,124,0.10); color:var(--color-primary-dark); padding:2px 6px; border-radius:4px; }
+
+.doc-steps { counter-reset:step; display:flex; flex-direction:column; gap:var(--space-5); margin-bottom:var(--space-8); }
+.doc-step { display:flex; gap:var(--space-4); }
+.doc-step-num { counter-increment:step; width:28px; height:28px; border-radius:50%; background:var(--color-primary); color:var(--color-dark); font-size:var(--text-xs); font-weight:var(--weight-bold); display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px; }
+.doc-step-num::after { content:counter(step); }
+.doc-step-body { flex:1; }
+.doc-step-title { font-weight:var(--weight-bold); color:var(--color-dark); font-size:var(--text-sm); margin-bottom:var(--space-2); }
+.doc-step-desc { font-size:var(--text-sm); color:var(--color-text-muted); line-height:var(--leading-relaxed); }
+
+.doc-token-row { display:flex; align-items:center; gap:var(--space-3); padding:var(--space-2) 0; border-bottom:1px solid var(--color-border); }
+.doc-token-row:last-child { border-bottom:none; }
+.doc-token-swatch { width:28px; height:28px; border-radius:var(--radius-sm); border:1px solid rgba(0,0,0,0.08); flex-shrink:0; }
+.doc-token-name { font-family:monospace; font-size:12px; color:var(--color-primary-dark); flex:1; }
+.doc-token-val  { font-size:var(--text-xs); color:var(--color-text-muted); font-family:monospace; }
+
+.doc-checklist { list-style:none; display:flex; flex-direction:column; gap:var(--space-3); margin-bottom:var(--space-6); }
+.doc-checklist li { display:flex; align-items:flex-start; gap:var(--space-3); font-size:var(--text-sm); color:var(--color-text-muted); line-height:var(--leading-relaxed); }
+.doc-check { width:18px; height:18px; border-radius:4px; background:rgba(45,106,79,0.12); border:1.5px solid var(--color-success); display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px; }
+.doc-check svg { stroke:var(--color-success); }
+
+.doc-framework-tabs { display:flex; gap:var(--space-2); margin-bottom:var(--space-1); }
+.doc-tab { padding:var(--space-2) var(--space-4); border-radius:var(--radius-sm) var(--radius-sm) 0 0; font-size:var(--text-xs); font-weight:var(--weight-bold); letter-spacing:var(--tracking-wide); text-transform:uppercase; border:1px solid var(--color-border); border-bottom:none; cursor:pointer; background:var(--color-surface); color:var(--color-text-muted); transition:background 0.15s, color 0.15s; }
+.doc-tab.active { background:var(--color-dark); color:var(--color-primary); border-color:var(--color-dark); }
+.doc-tab-panel { display:none; }
+.doc-tab-panel.active { display:block; }
+
+.doc-changelog { display:flex; flex-direction:column; gap:0; }
+.doc-cl-entry { display:flex; gap:var(--space-6); padding:var(--space-5) 0; border-bottom:1px solid var(--color-border); }
+.doc-cl-entry:last-child { border-bottom:none; }
+.doc-cl-meta { min-width:100px; flex-shrink:0; }
+.doc-cl-version { font-family:var(--font-brand); font-size:var(--text-sm); font-weight:var(--weight-bold); color:var(--color-primary); }
+.doc-cl-date { font-size:var(--text-xs); color:var(--color-text-muted); margin-top:2px; }
+.doc-cl-tag { display:inline-block; font-size:10px; font-weight:var(--weight-bold); letter-spacing:.05em; text-transform:uppercase; padding:2px 8px; border-radius:var(--radius-full); margin-top:var(--space-2); }
+.doc-cl-tag.new   { background:rgba(45,106,79,0.12); color:var(--color-success); }
+.doc-cl-tag.fix   { background:var(--color-warning-bg); color:var(--color-warning); }
+.doc-cl-tag.break { background:var(--color-error-bg); color:var(--color-error); }
+.doc-cl-items { flex:1; }
+.doc-cl-items ul { list-style:none; display:flex; flex-direction:column; gap:var(--space-2); }
+.doc-cl-items li { font-size:var(--text-sm); color:var(--color-text-muted); padding-left:var(--space-4); position:relative; line-height:var(--leading-relaxed); }
+.doc-cl-items li::before { content:'—'; position:absolute; left:0; color:var(--color-primary); }
+
+.doc-do-dont { display:grid; grid-template-columns:1fr 1fr; gap:var(--space-4); margin-bottom:var(--space-6); }
+.doc-do   { border-radius:var(--radius-lg); border:1.5px solid var(--color-success); padding:var(--space-5); background:rgba(45,106,79,0.04); }
+.doc-dont { border-radius:var(--radius-lg); border:1.5px solid var(--color-error);   padding:var(--space-5); background:rgba(155,34,38,0.04); }
+.doc-do-label   { font-size:var(--text-xs); font-weight:var(--weight-bold); letter-spacing:var(--tracking-widest); text-transform:uppercase; color:var(--color-success); margin-bottom:var(--space-3); }
+.doc-dont-label { font-size:var(--text-xs); font-weight:var(--weight-bold); letter-spacing:var(--tracking-widest); text-transform:uppercase; color:var(--color-error);   margin-bottom:var(--space-3); }
+.doc-do p, .doc-dont p { font-size:var(--text-sm); color:var(--color-text-muted); line-height:var(--leading-relaxed); }
+.doc-do code, .doc-dont code { font-family:monospace; font-size:12px; display:block; padding:var(--space-3); background:rgba(0,0,0,0.04); border-radius:var(--radius-sm); margin-top:var(--space-3); white-space:pre; overflow-x:auto; }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+  .main-content { padding: var(--space-6); }
+  .weights-grid { grid-template-columns: 1fr 1fr; }
+  .personality-grid { grid-template-columns: 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: 1fr; }
+  .kpi-grid { grid-template-columns: 1fr 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .cta-banner { flex-direction: column; }
+  .cta-side { flex-direction: row; }
+}
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+<!-- ── HEADER ── -->
+<header class="site-header">
+  <img
+    class="header-logo-img"
+    src="Brand Design System/Logo/Frame 3.svg"
+    alt="RCM Rental Car Management"
+  >
+  <div class="header-meta">
+    <span class="meta-badge">105 Tokens</span>
+    <span class="meta-badge">Sharp Sans</span>
+    <span class="meta-badge">Premium · Formal</span>
+    <span class="meta-badge">v1.0 · 2026</span>
+  </div>
+</header>
+
+<!-- ── SIDEBAR ── -->
+<aside class="sidebar">
+  <nav>
+      <div class="nav-section">
+        <span class="nav-label">Fundação</span>
+      </div>
+      <div style="padding: 0 var(--space-3)">
+        <a class="nav-item active" href="#overview"><span class="nav-dot"></span><span>Overview</span></a>
+        <a class="nav-item" href="#colors"><span class="nav-dot"></span><span>Cores</span></a>
+        <a class="nav-item" href="#gradients"><span class="nav-dot"></span><span>Gradientes</span></a>
+        <a class="nav-item" href="#typography"><span class="nav-dot"></span><span>Tipografia</span></a>
+        <a class="nav-item" href="#spacing"><span class="nav-dot"></span><span>Espaçamento</span></a>
+        <a class="nav-item" href="#radius"><span class="nav-dot"></span><span>Border Radius</span></a>
+        <a class="nav-item" href="#shadows"><span class="nav-dot"></span><span>Sombras</span></a>
+        <a class="nav-item" href="#motion"><span class="nav-dot"></span><span>Motion</span></a>
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <div class="nav-section">
+        <span class="nav-label">Componentes</span>
+      </div>
+      <div style="padding: 0 var(--space-3)">
+        <a class="nav-item" href="#buttons"><span class="nav-dot"></span><span>Botões</span></a>
+        <a class="nav-item" href="#badges"><span class="nav-dot"></span><span>Badges</span></a>
+        <a class="nav-item" href="#inputs"><span class="nav-dot"></span><span>Inputs</span></a>
+        <a class="nav-item" href="#cards"><span class="nav-dot"></span><span>Cards</span></a>
+        <a class="nav-item" href="#alerts"><span class="nav-dot"></span><span>Alertas</span></a>
+        <a class="nav-item" href="#avatars"><span class="nav-dot"></span><span>Avatares</span></a>
+        <a class="nav-item" href="#progress"><span class="nav-dot"></span><span>Progress</span></a>
+        <a class="nav-item" href="#navigation"><span class="nav-dot"></span><span>Navegação</span></a>
+        <a class="nav-item" href="#table"><span class="nav-dot"></span><span>Tabela</span></a>
+        <a class="nav-item" href="#chips"><span class="nav-dot"></span><span>Chips / Filtros</span></a>
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <div class="nav-section">
+        <span class="nav-label">Layouts</span>
+      </div>
+      <div style="padding: 0 var(--space-3)">
+        <a class="nav-item" href="#gallery"><span class="nav-dot"></span><span>Galeria</span></a>
+        <a class="nav-item" href="#hero"><span class="nav-dot"></span><span>Hero Section</span></a>
+        <a class="nav-item" href="#pricing"><span class="nav-dot"></span><span>Pricing</span></a>
+        <a class="nav-item" href="#cta"><span class="nav-dot"></span><span>CTA Banner</span></a>
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <div class="nav-section">
+        <span class="nav-label">ERP / CRM</span>
+      </div>
+      <div style="padding: 0 var(--space-3)">
+        <a class="nav-item" href="#kpi"><span class="nav-dot"></span><span>KPI Dashboard</span></a>
+        <a class="nav-item" href="#modal"><span class="nav-dot"></span><span>Modal</span></a>
+        <a class="nav-item" href="#stepper"><span class="nav-dot"></span><span>Stepper</span></a>
+        <a class="nav-item" href="#timeline"><span class="nav-dot"></span><span>Timeline</span></a>
+        <a class="nav-item" href="#pipeline"><span class="nav-dot"></span><span>Pipeline</span></a>
+        <a class="nav-item" href="#empty"><span class="nav-dot"></span><span>Estado Vazio</span></a>
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <div class="nav-section">
+        <span class="nav-label">Referência</span>
+      </div>
+      <div style="padding: 0 var(--space-3)">
+        <a class="nav-item" href="#css-vars"><span class="nav-dot"></span><span>CSS Variables</span></a>
+      </div>
+
+      <div class="nav-divider"></div>
+
+      <div class="nav-section">
+        <span class="nav-label">Documentação</span>
+      </div>
+      <div style="padding: 0 var(--space-3)">
+        <a class="nav-item" href="#docs-quickstart"><span class="nav-dot"></span><span>Quick Start</span></a>
+        <a class="nav-item" href="#docs-tokens"><span class="nav-dot"></span><span>Tokens de Design</span></a>
+        <a class="nav-item" href="#docs-components"><span class="nav-dot"></span><span>Componentes</span></a>
+        <a class="nav-item" href="#docs-animations"><span class="nav-dot"></span><span>Animações</span></a>
+        <a class="nav-item" href="#docs-glass"><span class="nav-dot"></span><span>Glassmorphism</span></a>
+        <a class="nav-item" href="#docs-a11y"><span class="nav-dot"></span><span>Acessibilidade</span></a>
+        <a class="nav-item" href="#docs-frameworks"><span class="nav-dot"></span><span>Frameworks</span></a>
+        <a class="nav-item" href="#docs-conventions"><span class="nav-dot"></span><span>Convenções</span></a>
+        <a class="nav-item" href="#docs-changelog"><span class="nav-dot"></span><span>Changelog</span></a>
+      </div>
+  </nav>
+</aside>
+
+<!-- ── MAIN ── -->
+<main class="main-content">
+
+  <!-- 0. OVERVIEW -->
+  <section class="ds-section" id="overview">
+    <div class="section-header">
+      <span class="section-number">00</span>
+      <h2 class="section-title">Overview da Marca</h2>
+      <span class="section-desc">RCM Rental Car Management</span>
+    </div>
+
+    <div class="card" style="margin-bottom: var(--space-6);">
+      <div style="display:flex; align-items:center; gap: var(--space-4); margin-bottom: var(--space-6);">
+        <div style="font-family:var(--font-brand); font-size:var(--text-5xl); font-weight:var(--weight-bold); color:var(--color-primary); letter-spacing:var(--tracking-tighter); line-height:1;">RCM</div>
+        <div>
+          <div style="font-size:var(--text-sm); color:var(--color-text-muted); letter-spacing:var(--tracking-widest); text-transform:uppercase; opacity:0.85;">Rental Car Management</div>
+          <div style="display:flex; gap:var(--space-2); margin-top:var(--space-2);">
+            <span class="tag">Premium</span>
+            <span class="tag">Corporativo</span>
+            <span class="tag">Luxury Automotive</span>
+          </div>
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns: repeat(6, 1fr); gap:0; border-radius:var(--radius-md); overflow:hidden;">
+        <div style="height:32px; background:#C4A47C;"></div>
+        <div style="height:32px; background:#5A2E0A;"></div>
+        <div style="height:32px; background:#180E07;"></div>
+        <div style="height:32px; background:#EEECE8;"></div>
+        <div style="height:32px; background:#2C2C2C;"></div>
+        <div style="height:32px; background:#080806;"></div>
+      </div>
+    </div>
+
+    <div class="personality-grid">
+      <div class="personality-card">
+        <div class="personality-axis">
+          <span class="personality-left">Casual</span>
+          <span class="personality-right">Formal ●</span>
+        </div>
+        <div class="personality-track">
+          <div class="personality-fill" style="left:0; width:85%;"></div>
+          <div class="personality-marker" style="left:85%;"></div>
+        </div>
+      </div>
+      <div class="personality-card">
+        <div class="personality-axis">
+          <span class="personality-left">Dinâmico</span>
+          <span class="personality-right">Calmo ●</span>
+        </div>
+        <div class="personality-track">
+          <div class="personality-fill" style="left:0; width:78%;"></div>
+          <div class="personality-marker" style="left:78%;"></div>
+        </div>
+      </div>
+      <div class="personality-card">
+        <div class="personality-axis">
+          <span class="personality-left">Minimal</span>
+          <span class="personality-right">Rico ●</span>
+        </div>
+        <div class="personality-track">
+          <div class="personality-fill" style="left:0; width:72%;"></div>
+          <div class="personality-marker" style="left:72%;"></div>
+        </div>
+      </div>
+      <div class="personality-card">
+        <div class="personality-axis">
+          <span class="personality-left">Criativo</span>
+          <span class="personality-right">Corporativo ●</span>
+        </div>
+        <div class="personality-track">
+          <div class="personality-fill" style="left:0; width:88%;"></div>
+          <div class="personality-marker" style="left:88%;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. CORES -->
+  <section class="ds-section" id="colors">
+    <div class="section-header">
+      <span class="section-number">01</span>
+      <h2 class="section-title">Cores</h2>
+      <span class="section-desc">105 tokens · 6 categorias</span>
+    </div>
+
+    <!-- Strip -->
+    <div class="palette-strip">
+      <div class="palette-strip-color" style="background:#C4A47C;" data-hex="#C4A47C"></div>
+      <div class="palette-strip-color" style="background:#D6BFA0;" data-hex="#D6BFA0"></div>
+      <div class="palette-strip-color" style="background:#A8865A;" data-hex="#A8865A"></div>
+      <div class="palette-strip-color" style="background:#5A2E0A;" data-hex="#5A2E0A"></div>
+      <div class="palette-strip-color" style="background:#7A4422;" data-hex="#7A4422"></div>
+      <div class="palette-strip-color" style="background:#3E1E04;" data-hex="#3E1E04"></div>
+      <div class="palette-strip-color" style="background:#180E07;" data-hex="#180E07"></div>
+      <div class="palette-strip-color" style="background:#2C2C2C;" data-hex="#2C2C2C"></div>
+      <div class="palette-strip-color" style="background:#080806;" data-hex="#080806"></div>
+      <div class="palette-strip-color" style="background:#EEECE8;" data-hex="#EEECE8"></div>
+      <div class="palette-strip-color" style="background:#F5F3EF;" data-hex="#F5F3EF"></div>
+      <div class="palette-strip-color" style="background:#FFFFFF;" data-hex="#FFFFFF"></div>
+    </div>
+
+    <div class="subsection-title">Brand — Primária (Ouro Champagne)</div>
+    <div class="color-grid" style="margin-bottom:var(--space-8)">
+      <div class="color-swatch">
+        <div class="swatch-color" style="background:#C4A47C;"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Primary</span>
+          <span class="swatch-hex">#C4A47C</span>
+          <span class="swatch-token">--color-primary</span>
+          <span class="contrast-badge contrast-aaa">AAA no escuro</span>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-color" style="background:#D6BFA0;"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Primary Light</span>
+          <span class="swatch-hex">#D6BFA0</span>
+          <span class="swatch-token">--color-primary-light</span>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-color" style="background:#A8865A;"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Primary Dark</span>
+          <span class="swatch-hex">#A8865A</span>
+          <span class="swatch-token">--color-primary-dark</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection-title">Brand — Secundária (Marrom Escuro)</div>
+    <div class="color-grid" style="margin-bottom:var(--space-8)">
+      <div class="color-swatch">
+        <div class="swatch-color" style="background:#5A2E0A;"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Secondary</span>
+          <span class="swatch-hex">#5A2E0A</span>
+          <span class="swatch-token">--color-secondary</span>
+          <span class="contrast-badge contrast-aaa">AAA no claro</span>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-color" style="background:#7A4422;"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Secondary Light</span>
+          <span class="swatch-hex">#7A4422</span>
+          <span class="swatch-token">--color-secondary-light</span>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-color" style="background:#3E1E04;"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Secondary Dark</span>
+          <span class="swatch-hex">#3E1E04</span>
+          <span class="swatch-token">--color-secondary-dark</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection-title">Neutros</div>
+    <div class="color-grid" style="margin-bottom:var(--space-8)">
+      <div class="color-swatch">
+        <div class="swatch-color" style="background:#080806;"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Black</span>
+          <span class="swatch-hex">#080806</span>
+          <span class="swatch-token">--color-black</span>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-color" style="background:#180E07;"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Dark</span>
+          <span class="swatch-hex">#180E07</span>
+          <span class="swatch-token">--color-dark</span>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-color" style="background:#2C2C2C;"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Dark Medium</span>
+          <span class="swatch-hex">#2C2C2C</span>
+          <span class="swatch-token">--color-dark-medium</span>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-color" style="background:#EEECE8; border-top:1px solid #eee;"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Off-White</span>
+          <span class="swatch-hex">#EEECE8</span>
+          <span class="swatch-token">--color-off-white</span>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-color" style="background:#F5F3EF; border-top:1px solid #eee;"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Surface</span>
+          <span class="swatch-hex">#F5F3EF</span>
+          <span class="swatch-token">--color-surface</span>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-color" style="background:#FFFFFF; border-top:1px solid #eee;"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">White</span>
+          <span class="swatch-hex">#FFFFFF</span>
+          <span class="swatch-token">--color-white</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection-title">Semânticas</div>
+    <div class="color-grid">
+      <div class="color-swatch">
+        <div class="swatch-color" style="background:#2D6A4F;"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Success</span>
+          <span class="swatch-hex">#2D6A4F</span>
+          <span class="swatch-token">--color-success</span>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-color" style="background:#B5850A;"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Warning</span>
+          <span class="swatch-hex">#B5850A</span>
+          <span class="swatch-token">--color-warning</span>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-color" style="background:#9B2226;"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Error</span>
+          <span class="swatch-hex">#9B2226</span>
+          <span class="swatch-token">--color-error</span>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-color" style="background:#1D4E89;"></div>
+        <div class="swatch-info">
+          <span class="swatch-name">Info</span>
+          <span class="swatch-hex">#1D4E89</span>
+          <span class="swatch-token">--color-info</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. GRADIENTES -->
+  <section class="ds-section" id="gradients">
+    <div class="section-header">
+      <span class="section-number">02</span>
+      <h2 class="section-title">Gradientes</h2>
+    </div>
+    <div class="gradient-grid">
+      <div class="gradient-card">
+        <div class="gradient-band" style="background: var(--gradient-gold);"></div>
+        <div class="gradient-info">
+          <div class="gradient-name">Gold</div>
+          <div class="gradient-token">--gradient-gold</div>
+        </div>
+      </div>
+      <div class="gradient-card">
+        <div class="gradient-band" style="background: var(--gradient-dark-luxury);"></div>
+        <div class="gradient-info">
+          <div class="gradient-name">Dark Luxury</div>
+          <div class="gradient-token">--gradient-dark-luxury</div>
+        </div>
+      </div>
+      <div class="gradient-card">
+        <div class="gradient-band" style="background: var(--gradient-dark-gold);"></div>
+        <div class="gradient-info">
+          <div class="gradient-name">Dark Gold</div>
+          <div class="gradient-token">--gradient-dark-gold</div>
+        </div>
+      </div>
+      <div class="gradient-card">
+        <div class="gradient-band" style="background: var(--gradient-brown);"></div>
+        <div class="gradient-info">
+          <div class="gradient-name">Brown</div>
+          <div class="gradient-token">--gradient-brown</div>
+        </div>
+      </div>
+      <div class="gradient-card">
+        <div class="gradient-band" style="background: var(--gradient-champagne);"></div>
+        <div class="gradient-info">
+          <div class="gradient-name">Champagne</div>
+          <div class="gradient-token">--gradient-champagne</div>
+        </div>
+      </div>
+      <div class="gradient-card">
+        <div class="gradient-band" style="background: var(--gradient-subtle); border:1px solid var(--color-border);"></div>
+        <div class="gradient-info">
+          <div class="gradient-name">Subtle</div>
+          <div class="gradient-token">--gradient-subtle</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. TIPOGRAFIA -->
+  <section class="ds-section" id="typography">
+    <div class="section-header">
+      <span class="section-number">03</span>
+      <h2 class="section-title">Tipografia</h2>
+      <span class="section-desc">Sharp Sans · 3 pesos</span>
+    </div>
+
+    <div class="type-specimen">
+      <div class="specimen-display">Sharp Sans</div>
+      <div class="specimen-pangram">The quick brown fox jumps over the lazy dog — 0123456789</div>
+      <div style="display:flex; gap:var(--space-4); justify-content:center; margin-top:var(--space-4);">
+        <span style="font-family:var(--font-brand); font-weight:300; color:rgba(238,236,232,0.6); font-size:var(--text-sm); letter-spacing:var(--tracking-wider);">LIGHT 300</span>
+        <span style="font-family:var(--font-brand); font-weight:400; color:rgba(238,236,232,0.6); font-size:var(--text-sm); letter-spacing:var(--tracking-wider);">BOOK 400</span>
+        <span style="font-family:var(--font-brand); font-weight:700; color:var(--color-primary); font-size:var(--text-sm); letter-spacing:var(--tracking-wider);">BOLD 700</span>
+      </div>
+    </div>
+
+    <div class="subsection-title">Pesos</div>
+    <div class="weights-grid" style="margin-bottom:var(--space-8)">
+      <div class="weight-card">
+        <div class="weight-sample" style="font-weight:300;">Aa</div>
+        <div class="weight-label">Light</div>
+        <div class="weight-value">--weight-light · 300</div>
+      </div>
+      <div class="weight-card">
+        <div class="weight-sample" style="font-weight:400;">Aa</div>
+        <div class="weight-label">Book</div>
+        <div class="weight-value">--weight-book · 400</div>
+      </div>
+      <div class="weight-card">
+        <div class="weight-sample" style="font-weight:700;">Aa</div>
+        <div class="weight-label">Bold</div>
+        <div class="weight-value">--weight-bold · 700</div>
+      </div>
+    </div>
+
+    <div class="subsection-title">Type Scale</div>
+    <div class="card">
+      <div class="table-wrap">
+      <table class="type-scale-table">
+        <tbody>
+          <tr><td>--text-xs</td><td>11px</td><td style="font-size:11px;">Micro label — UPPERCASE TRACKING</td></tr>
+          <tr><td>--text-sm</td><td>13px</td><td style="font-size:13px;">Small text — captions, hints, nav labels</td></tr>
+          <tr><td>--text-base</td><td>15px</td><td style="font-size:15px;">Body text — paragraphs, descriptions, table data</td></tr>
+          <tr><td>--text-md</td><td>17px</td><td style="font-size:17px;">Medium body — card titles, form labels</td></tr>
+          <tr><td>--text-lg</td><td>20px</td><td style="font-size:20px;">Large body — section intros, subheadings</td></tr>
+          <tr><td>--text-xl</td><td>24px</td><td style="font-size:24px; font-weight:700;">Section titles — H3 level</td></tr>
+          <tr><td>--text-2xl</td><td>30px</td><td style="font-size:30px; font-weight:700;">Page headings — H2 level</td></tr>
+          <tr><td>--text-3xl</td><td>38px</td><td style="font-size:38px; font-weight:700;">Display — H1 level</td></tr>
+          <tr><td>--text-4xl</td><td>48px</td><td style="font-size:48px; font-weight:700; line-height:1;">Hero</td></tr>
+          <tr><td>--text-5xl</td><td>64px</td><td style="font-size:64px; font-weight:700; line-height:1; color:var(--color-primary);">RCM</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ESPAÇAMENTO -->
+  <section class="ds-section" id="spacing">
+    <div class="section-header">
+      <span class="section-number">04</span>
+      <h2 class="section-title">Espaçamento</h2>
+      <span class="section-desc">Base 4px</span>
+    </div>
+
+    <div class="card">
+      <div class="spacing-rows">
+        <div class="spacing-row"><span class="spacing-label">--space-1</span><span class="spacing-value">4px</span><div class="spacing-bar" style="width:4px;"></div></div>
+        <div class="spacing-row"><span class="spacing-label">--space-2</span><span class="spacing-value">8px</span><div class="spacing-bar" style="width:8px;"></div></div>
+        <div class="spacing-row"><span class="spacing-label">--space-3</span><span class="spacing-value">12px</span><div class="spacing-bar" style="width:12px;"></div></div>
+        <div class="spacing-row"><span class="spacing-label">--space-4</span><span class="spacing-value">16px</span><div class="spacing-bar" style="width:16px;"></div></div>
+        <div class="spacing-row"><span class="spacing-label">--space-5</span><span class="spacing-value">20px</span><div class="spacing-bar" style="width:20px;"></div></div>
+        <div class="spacing-row"><span class="spacing-label">--space-6</span><span class="spacing-value">24px</span><div class="spacing-bar" style="width:24px;"></div></div>
+        <div class="spacing-row"><span class="spacing-label">--space-8</span><span class="spacing-value">32px</span><div class="spacing-bar" style="width:32px;"></div></div>
+        <div class="spacing-row"><span class="spacing-label">--space-10</span><span class="spacing-value">40px</span><div class="spacing-bar" style="width:40px;"></div></div>
+        <div class="spacing-row"><span class="spacing-label">--space-12</span><span class="spacing-value">48px</span><div class="spacing-bar" style="width:48px;"></div></div>
+        <div class="spacing-row"><span class="spacing-label">--space-16</span><span class="spacing-value">64px</span><div class="spacing-bar" style="width:64px;"></div></div>
+        <div class="spacing-row"><span class="spacing-label">--space-20</span><span class="spacing-value">80px</span><div class="spacing-bar" style="width:80px;"></div></div>
+        <div class="spacing-row"><span class="spacing-label">--space-24</span><span class="spacing-value">96px</span><div class="spacing-bar" style="width:96px;"></div></div>
+        <div class="spacing-row"><span class="spacing-label">--space-32</span><span class="spacing-value">128px</span><div class="spacing-bar" style="width:128px;"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. BORDER RADIUS -->
+  <section class="ds-section" id="radius">
+    <div class="section-header">
+      <span class="section-number">05</span>
+      <h2 class="section-title">Border Radius</h2>
+    </div>
+
+    <div class="radius-grid">
+      <div class="radius-card" style="border-radius:0;">
+        <div class="radius-box" style="border-radius:0;"></div>
+        <span class="radius-name">--radius-none</span>
+        <span class="radius-val">0px</span>
+      </div>
+      <div class="radius-card" style="border-radius:var(--radius-xs);">
+        <div class="radius-box" style="border-radius:2px;"></div>
+        <span class="radius-name">--radius-xs</span>
+        <span class="radius-val">2px</span>
+      </div>
+      <div class="radius-card" style="border-radius:var(--radius-sm);">
+        <div class="radius-box" style="border-radius:4px;"></div>
+        <span class="radius-name">--radius-sm</span>
+        <span class="radius-val">4px · Botões, Inputs</span>
+      </div>
+      <div class="radius-card" style="border-radius:var(--radius-md);">
+        <div class="radius-box" style="border-radius:8px;"></div>
+        <span class="radius-name">--radius-md</span>
+        <span class="radius-val">8px · Tags, Chips</span>
+      </div>
+      <div class="radius-card" style="border-radius:var(--radius-lg);">
+        <div class="radius-box" style="border-radius:12px;"></div>
+        <span class="radius-name">--radius-lg</span>
+        <span class="radius-val">12px · Cards</span>
+      </div>
+      <div class="radius-card" style="border-radius:var(--radius-xl);">
+        <div class="radius-box" style="border-radius:16px;"></div>
+        <span class="radius-name">--radius-xl</span>
+        <span class="radius-val">16px · Modais</span>
+      </div>
+      <div class="radius-card" style="border-radius:var(--radius-2xl);">
+        <div class="radius-box" style="border-radius:24px;"></div>
+        <span class="radius-name">--radius-2xl</span>
+        <span class="radius-val">24px · Painéis</span>
+      </div>
+      <div class="radius-card" style="border-radius:9999px;">
+        <div class="radius-box" style="border-radius:9999px;"></div>
+        <span class="radius-name">--radius-full</span>
+        <span class="radius-val">9999px · Pills, Avatar</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SOMBRAS -->
+  <section class="ds-section" id="shadows">
+    <div class="section-header">
+      <span class="section-number">06</span>
+      <h2 class="section-title">Sombras</h2>
+    </div>
+
+    <div class="shadows-grid">
+      <div class="shadow-card" style="box-shadow:none; border:1px solid var(--color-border);">
+        <span style="font-size:var(--text-sm); color:var(--color-text-muted);">Flat</span>
+        <span class="shadow-name">none</span>
+      </div>
+      <div class="shadow-card" style="box-shadow:var(--shadow-xs);">
+        <span style="font-size:var(--text-sm); color:var(--color-text-muted);">XS</span>
+        <span class="shadow-name">--shadow-xs</span>
+      </div>
+      <div class="shadow-card" style="box-shadow:var(--shadow-sm);">
+        <span style="font-size:var(--text-sm); color:var(--color-text-muted);">SM</span>
+        <span class="shadow-name">--shadow-sm</span>
+      </div>
+      <div class="shadow-card" style="box-shadow:var(--shadow-md);">
+        <span style="font-size:var(--text-sm); color:var(--color-text-muted);">MD</span>
+        <span class="shadow-name">--shadow-md</span>
+      </div>
+      <div class="shadow-card" style="box-shadow:var(--shadow-lg);">
+        <span style="font-size:var(--text-sm); color:var(--color-text-muted);">LG</span>
+        <span class="shadow-name">--shadow-lg</span>
+      </div>
+      <div class="shadow-card" style="box-shadow:var(--shadow-xl);">
+        <span style="font-size:var(--text-sm); color:var(--color-text-muted);">XL</span>
+        <span class="shadow-name">--shadow-xl</span>
+      </div>
+      <div class="shadow-card" style="box-shadow:var(--shadow-2xl);">
+        <span style="font-size:var(--text-sm); color:var(--color-text-muted);">2XL</span>
+        <span class="shadow-name">--shadow-2xl</span>
+      </div>
+      <div class="shadow-card" style="box-shadow:var(--shadow-gold);">
+        <span style="font-size:var(--text-sm); color:var(--color-primary);">Gold</span>
+        <span class="shadow-name">--shadow-gold</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. MOTION -->
+  <section class="ds-section" id="motion">
+    <div class="section-header">
+      <span class="section-number">07</span>
+      <h2 class="section-title">Motion</h2>
+    </div>
+
+    <div class="card">
+      <table class="motion-table">
+        <thead>
+          <tr>
+            <th>Token</th>
+            <th>Valor</th>
+            <th>Uso</th>
+            <th>Demo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>--duration-instant</td>
+            <td>50ms</td>
+            <td>Focus rings, ripples</td>
+            <td><button class="motion-btn" style="transition:transform 50ms ease;">Hover</button></td>
+          </tr>
+          <tr>
+            <td>--duration-fast</td>
+            <td>150ms</td>
+            <td>Hover states, color shifts</td>
+            <td><button class="motion-btn" style="transition:transform 150ms cubic-bezier(0,0,0.2,1);" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform=''">Hover</button></td>
+          </tr>
+          <tr>
+            <td>--duration-normal</td>
+            <td>250ms</td>
+            <td>Botões, dropdowns, cards</td>
+            <td><button class="motion-btn" style="transition:transform 250ms cubic-bezier(0.4,0,0.2,1);" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">Hover</button></td>
+          </tr>
+          <tr>
+            <td>--duration-slow</td>
+            <td>400ms</td>
+            <td>Modais, overlays, progress</td>
+            <td><button class="motion-btn" style="transition:transform 400ms cubic-bezier(0.34,1.56,0.64,1);" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform=''">Bounce</button></td>
+          </tr>
+          <tr>
+            <td>--duration-slower</td>
+            <td>600ms</td>
+            <td>Page transitions, reveals</td>
+            <td><button class="motion-btn" style="transition:all 600ms cubic-bezier(0,0,0.2,1);" onmouseover="this.style.opacity='0.5'" onmouseout="this.style.opacity='1'">Fade</button></td>
+          </tr>
+          <tr>
+            <td>--ease-bounce</td>
+            <td>cubic-bezier(0.34,1.56,0.64,1)</td>
+            <td>Elementos que saltam ao aparecer</td>
+            <td><button class="motion-btn" style="transition:transform 350ms cubic-bezier(0.34,1.56,0.64,1);" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform=''">Bounce</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ─────────── COMPONENTS ─────────── -->
+
+  <!-- 8. BOTÕES -->
+  <section class="ds-section" id="buttons">
+    <div class="section-header">
+      <span class="section-number">08</span>
+      <h2 class="section-title">Botões</h2>
+    </div>
+
+    <div class="card" style="margin-bottom:var(--space-4)">
+      <div class="subsection-title" style="margin-top:0">Variantes</div>
+      <div class="components-row">
+        <button class="btn btn-primary">Primary</button>
+        <button class="btn btn-secondary">Secondary</button>
+        <button class="btn btn-outline">Outline</button>
+        <button class="btn btn-dark">Dark</button>
+        <button class="btn btn-ghost">Ghost</button>
+      </div>
+
+      <div class="subsection-title">Tamanhos</div>
+      <div class="components-row">
+        <button class="btn btn-primary btn-sm">Small</button>
+        <button class="btn btn-primary">Default</button>
+        <button class="btn btn-primary btn-lg">Large</button>
+      </div>
+
+      <div class="subsection-title">Estados</div>
+      <div class="components-row">
+        <button class="btn btn-primary">Normal</button>
+        <button class="btn btn-primary" style="transform:translateY(-1px); box-shadow:var(--shadow-lg),var(--shadow-gold);">Hover</button>
+        <button class="btn btn-primary" disabled>Disabled</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. BADGES -->
+  <section class="ds-section" id="badges">
+    <div class="section-header">
+      <span class="section-number">09</span>
+      <h2 class="section-title">Badges</h2>
+    </div>
+
+    <div class="card">
+      <div class="components-row">
+        <span class="badge badge-primary">Premium</span>
+        <span class="badge badge-gold">Gold Member</span>
+        <span class="badge badge-dark">RCM</span>
+        <span class="badge badge-success">Disponível</span>
+        <span class="badge badge-warning">Em Uso</span>
+        <span class="badge badge-error">Indisponível</span>
+        <span class="badge badge-info">Reservado</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. INPUTS -->
+  <section class="ds-section" id="inputs">
+    <div class="section-header">
+      <span class="section-number">10</span>
+      <h2 class="section-title">Inputs</h2>
+    </div>
+
+    <div class="card">
+      <div class="grid-2">
+        <div>
+          <div class="input-group">
+            <label class="input-label" for="inp-nome">Nome do Cliente</label>
+            <input id="inp-nome" class="input" type="text" placeholder="Ex: Carlos Ferreira">
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="inp-cpf">CPF / Documento</label>
+            <input id="inp-cpf" class="input input-success" type="text" value="123.456.789-00">
+            <span class="input-hint">Documento verificado</span>
+          </div>
+        </div>
+        <div>
+          <div class="input-group">
+            <label class="input-label" for="inp-data">Data de Devolução</label>
+            <input id="inp-data" class="input" type="date">
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="inp-placa">Placa do Veículo</label>
+            <input id="inp-placa" class="input input-error" type="text" value="ABC-XXXX">
+            <span class="input-hint error">Placa não encontrada no sistema</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. CARDS -->
+  <section class="ds-section" id="cards">
+    <div class="section-header">
+      <span class="section-number">11</span>
+      <h2 class="section-title">Cards</h2>
+    </div>
+
+    <div style="display:flex; gap:var(--space-6); flex-wrap:wrap; align-items:flex-start;">
+
+      <!-- Card light -->
+      <div class="card-demo">
+        <div class="card-demo-body">
+          <div class="card-demo-tag">Sedan Premium</div>
+          <div class="card-demo-title">Toyota Corolla XEI</div>
+          <div class="card-demo-text">Automático · Flex · 4 portas · Ar-condicionado digital</div>
+          <button class="btn btn-outline" style="width:100%;">Reservar</button>
+        </div>
+        <div class="card-demo-footer">
+          <span style="font-size:var(--text-xs); color:var(--color-text-muted); letter-spacing:var(--tracking-wide); text-transform:uppercase;">Por dia</span>
+          <span style="font-size:var(--text-md); font-weight:var(--weight-bold); color:var(--color-dark);">R$ 189,00</span>
+        </div>
+      </div>
+
+      <!-- Card dark -->
+      <div class="card-demo" style="background:rgba(24,14,7,0.55); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-color:rgba(196,164,124,0.25);">
+        <div class="card-demo-body">
+          <div class="card-demo-tag" style="color:var(--color-primary);">Plano Gold</div>
+          <div class="card-demo-title" style="color:var(--color-off-white); font-size:var(--text-xl);">Assinatura Mensal</div>
+          <div class="card-demo-text" style="color:rgba(238,236,232,0.55);">Inclui seguro total, km ilimitado e assistência 24h em todo Brasil.</div>
+          <button class="btn btn-outline" style="width:100%;">Ver Planos</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 12. ALERTAS -->
+  <section class="ds-section" id="alerts">
+    <div class="section-header">
+      <span class="section-number">12</span>
+      <h2 class="section-title">Alertas</h2>
+    </div>
+
+    <div class="card">
+      <div class="alert alert-brand">
+        <span class="alert-icon">◆</span>
+        <div>
+          <div class="alert-title">Reserva confirmada</div>
+          <div class="alert-text">Seu veículo está disponível para retirada a partir de amanhã às 08h.</div>
+        </div>
+      </div>
+      <div class="alert alert-success">
+        <span class="alert-icon">✓</span>
+        <div>
+          <div class="alert-title">Veículo devolvido</div>
+          <div class="alert-text">Devolução registrada com sucesso. Nenhuma avaria identificada.</div>
+        </div>
+      </div>
+      <div class="alert alert-warning">
+        <span class="alert-icon">⚠</span>
+        <div>
+          <div class="alert-title">Documentação pendente</div>
+          <div class="alert-text">Envie sua CNH atualizada para concluir o cadastro.</div>
+        </div>
+      </div>
+      <div class="alert alert-error">
+        <span class="alert-icon">✕</span>
+        <div>
+          <div class="alert-title">Pagamento recusado</div>
+          <div class="alert-text">Verifique os dados do cartão ou tente outro método de pagamento.</div>
+        </div>
+      </div>
+      <div class="alert alert-info">
+        <span class="alert-icon">ℹ</span>
+        <div>
+          <div class="alert-title">Manutenção programada</div>
+          <div class="alert-text">O sistema ficará indisponível domingo das 02h às 04h (horário de Brasília).</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. AVATARES -->
+  <section class="ds-section" id="avatars">
+    <div class="section-header">
+      <span class="section-number">13</span>
+      <h2 class="section-title">Avatares</h2>
+    </div>
+
+    <div class="card">
+      <div class="subsection-title" style="margin-top:0">Tamanhos</div>
+      <div class="avatar-group" style="margin-bottom:var(--space-6)">
+        <span class="avatar avatar-xs">RC</span>
+        <span class="avatar avatar-sm">RC</span>
+        <span class="avatar avatar-md">RC</span>
+        <span class="avatar avatar-lg">RC</span>
+        <span class="avatar avatar-xl">RC</span>
+      </div>
+
+      <div class="subsection-title">Variante Dark</div>
+      <div class="avatar-group">
+        <span class="avatar avatar-dark avatar-xs">RC</span>
+        <span class="avatar avatar-dark avatar-sm">RC</span>
+        <span class="avatar avatar-dark avatar-md">RC</span>
+        <span class="avatar avatar-dark avatar-lg">RC</span>
+        <span class="avatar avatar-dark avatar-xl">RC</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. PROGRESS -->
+  <section class="ds-section" id="progress">
+    <div class="section-header">
+      <span class="section-number">14</span>
+      <h2 class="section-title">Progress</h2>
+    </div>
+
+    <div class="card">
+      <div class="progress-wrap">
+        <div class="progress-header">
+          <span class="progress-label">Frotas Disponíveis</span>
+          <span class="progress-pct">72%</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width:72%;"></div></div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-header">
+          <span class="progress-label">Reservas do Mês</span>
+          <span class="progress-pct">91%</span>
+        </div>
+        <div class="progress-track lg"><div class="progress-fill" style="width:91%;"></div></div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-header">
+          <span class="progress-label">Manutenções Pendentes</span>
+          <span class="progress-pct">24%</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill dark" style="width:24%;"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15. NAVEGAÇÃO -->
+  <section class="ds-section" id="navigation">
+    <div class="section-header">
+      <span class="section-number">15</span>
+      <h2 class="section-title">Navegação</h2>
+    </div>
+
+    <div class="nav-demo">
+      <div class="nav-demo-brand">RCM</div>
+      <div class="nav-demo-links">
+        <a class="nav-demo-link active" href="#" aria-current="page">Frota</a>
+        <a class="nav-demo-link" href="#">Reservas</a>
+        <a class="nav-demo-link" href="#">Clientes</a>
+        <a class="nav-demo-link" href="#">Financeiro</a>
+        <a class="nav-demo-link" href="#">Relatórios</a>
+      </div>
+      <div class="nav-demo-actions">
+        <button class="btn btn-outline btn-sm">Entrar</button>
+        <button class="btn btn-primary btn-sm">Reservar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16. TABELA -->
+  <section class="ds-section" id="table">
+    <div class="section-header">
+      <span class="section-number">16</span>
+      <h2 class="section-title">Tabela</h2>
+    </div>
+
+    <div class="card">
+      <div class="table-wrap">
+      <table class="table-demo">
+        <thead>
+          <tr>
+            <th>Placa</th>
+            <th>Modelo</th>
+            <th>Categoria</th>
+            <th>Status</th>
+            <th>Próxima Revisão</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-family:var(--font-mono); font-weight:700; color:var(--color-secondary);">ABC-1234</td>
+            <td>Toyota Corolla XEI</td>
+            <td><span class="badge badge-primary">Sedan</span></td>
+            <td><span class="badge badge-success">Disponível</span></td>
+            <td style="color:var(--color-text-muted);">15/07/2026</td>
+          </tr>
+          <tr>
+            <td style="font-family:var(--font-mono); font-weight:700; color:var(--color-secondary);">DEF-5678</td>
+            <td>Honda CR-V EX</td>
+            <td><span class="badge badge-primary">SUV</span></td>
+            <td><span class="badge badge-warning">Em Uso</span></td>
+            <td style="color:var(--color-text-muted);">22/07/2026</td>
+          </tr>
+          <tr>
+            <td style="font-family:var(--font-mono); font-weight:700; color:var(--color-secondary);">GHI-9012</td>
+            <td>Jeep Renegade Limited</td>
+            <td><span class="badge badge-primary">SUV</span></td>
+            <td><span class="badge badge-error">Manutenção</span></td>
+            <td style="color:var(--color-error);">Urgente</td>
+          </tr>
+          <tr>
+            <td style="font-family:var(--font-mono); font-weight:700; color:var(--color-secondary);">JKL-3456</td>
+            <td>Mercedes-Benz CLA 200</td>
+            <td><span class="badge badge-gold">Premium</span></td>
+            <td><span class="badge badge-success">Disponível</span></td>
+            <td style="color:var(--color-text-muted);">30/08/2026</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHIPS / FILTROS -->
+  <section class="ds-section" id="chips">
+    <div class="section-header">
+      <span class="section-number">17</span>
+      <h2 class="section-title">Chips &amp; Filtros</h2>
+      <span class="section-desc">Seleção múltipla e busca</span>
+    </div>
+    <div class="card" style="display:flex; flex-direction:column; gap:var(--space-6);">
+      <div>
+        <p style="font-size:var(--text-xs);font-weight:var(--weight-bold);letter-spacing:var(--tracking-widest);text-transform:uppercase;color:var(--color-text-muted);margin-bottom:var(--space-3);">Filtros de Categoria</p>
+        <div class="chip-group">
+          <span class="chip on" role="button" tabindex="0"><span class="chip-dot"></span>Todos</span>
+          <span class="chip" role="button" tabindex="0">Disponível</span>
+          <span class="chip" role="button" tabindex="0">Em Uso</span>
+          <span class="chip" role="button" tabindex="0">Manutenção</span>
+          <span class="chip" role="button" tabindex="0">Sedan</span>
+          <span class="chip" role="button" tabindex="0">SUV</span>
+          <span class="chip on" role="button" tabindex="0"><span class="chip-dot"></span>Premium</span>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:var(--text-xs);font-weight:var(--weight-bold);letter-spacing:var(--tracking-widest);text-transform:uppercase;color:var(--color-text-muted);margin-bottom:var(--space-3);">Busca Global</p>
+        <div class="search-bar">
+          <span class="search-icon">
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="6.5" cy="6.5" r="4.5" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5L13.5 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </span>
+          <input class="search-input" type="text" placeholder="Buscar veículo, cliente, contrato…" aria-label="Buscar" readonly>
+          <span class="search-kbd">⌘K</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA -->
+  <section class="ds-section" id="gallery">
+    <div class="section-header">
+      <span class="section-number">18</span>
+      <h2 class="section-title">Galeria</h2>
+      <span class="section-desc">Layouts de imagem minimalistas</span>
+    </div>
+
+    <p style="font-size:var(--text-xs);font-weight:var(--weight-bold);letter-spacing:var(--tracking-widest);text-transform:uppercase;color:var(--color-text-muted);margin-bottom:var(--space-3);">Grid 3 Colunas</p>
+    <div class="gallery-grid-3" style="margin-bottom:var(--space-8);">
+      <div class="g-img g-wide">
+        <img src="Brand Design System/BG/RCM Rental Car Management - Brand Guidelines 24598_Corporate 01.jpg" alt="RCM Corporate">
+        <div class="g-overlay"><span class="g-label">Corporativo</span></div>
+      </div>
+      <div class="g-img g-wide">
+        <img src="Brand Design System/Fotos/man-driving-car-positive-emotion-side-glance-daylight.jpg" alt="Driver">
+        <div class="g-overlay"><span class="g-label">Experiência</span></div>
+      </div>
+      <div class="g-img g-wide">
+        <img src="Brand Design System/BG/RCM Rental Car Management - Brand Guidelines 24598_Corporate 03.jpg" alt="RCM Corporate">
+        <div class="g-overlay"><span class="g-label">Premium</span></div>
+      </div>
+    </div>
+
+    <p style="font-size:var(--text-xs);font-weight:var(--weight-bold);letter-spacing:var(--tracking-widest);text-transform:uppercase;color:var(--color-text-muted);margin-bottom:var(--space-3);">Spotlight — Destaque + Lateral</p>
+    <div class="gallery-spotlight" style="margin-bottom:var(--space-8);">
+      <div class="g-img g-main" style="min-height:360px;">
+        <img src="Brand Design System/BG/RCM Rental Car Management - Brand Guidelines 24598_Corporate 05.jpg" alt="RCM Main">
+        <div class="g-overlay"><span class="g-label">Gestão de Frota</span></div>
+      </div>
+      <div class="g-img" style="min-height:170px;">
+        <img src="Brand Design System/Fotos/young-man-sitting-car-with-light-falling-into-it.jpg" alt="Car">
+        <div class="g-overlay"><span class="g-label">Conforto</span></div>
+      </div>
+      <div class="g-img" style="min-height:170px;">
+        <img src="Brand Design System/BG/RCM Rental Car Management - Brand Guidelines 24598_Corporate 02.jpg" alt="RCM Corp">
+        <div class="g-overlay"><span class="g-label">Equipe</span></div>
+      </div>
+    </div>
+
+    <p style="font-size:var(--text-xs);font-weight:var(--weight-bold);letter-spacing:var(--tracking-widest);text-transform:uppercase;color:var(--color-text-muted);margin-bottom:var(--space-3);">Scroll Horizontal — Strip</p>
+    <div class="gallery-strip">
+      <div class="g-img g-strip-card">
+        <img src="Brand Design System/BG/RCM Rental Car Management - Brand Guidelines 24598_Corporate 04.jpg" alt="Sede">
+        <div class="g-overlay"><span class="g-label">Sede</span></div>
+      </div>
+      <div class="g-img g-strip-card">
+        <img src="Brand Design System/Fotos/business-man-banner-concept-with-copy-space.jpg" alt="Executivo">
+        <div class="g-overlay"><span class="g-label">Executivo</span></div>
+      </div>
+      <div class="g-img g-strip-card">
+        <img src="Brand Design System/Fotos/pensive-entrepreneur-texting-mobile-phone-while-working-computer-his-office-desk.jpg" alt="Operação">
+        <div class="g-overlay"><span class="g-label">Operação</span></div>
+      </div>
+      <div class="g-img g-strip-card">
+        <img src="Brand Design System/BG/RCM Rental Car Management - Brand Guidelines 24598_Corporate 06.jpg" alt="Tecnologia">
+        <div class="g-overlay"><span class="g-label">Tecnologia</span></div>
+      </div>
+      <div class="g-img g-strip-card">
+        <img src="Brand Design System/Fotos/happy-young-man-sitting-table-office-chatting.jpg" alt="Atendimento">
+        <div class="g-overlay"><span class="g-label">Atendimento</span></div>
+      </div>
+      <div class="g-img g-strip-card">
+        <img src="Brand Design System/BG/RCM Rental Car Management - Brand Guidelines 24598_Corporate 07.jpg" alt="Premium">
+        <div class="g-overlay"><span class="g-label">Premium</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HERO SECTION -->
+  <section class="ds-section" id="hero">
+    <div class="section-header">
+      <span class="section-number">19</span>
+      <h2 class="section-title">Hero Section</h2>
+      <span class="section-desc">Cabeçalho de página e landing</span>
+    </div>
+    <div class="hero-demo">
+      <img class="hero-bg" src="Brand Design System/BG/RCM Rental Car Management - Brand Guidelines 24598_Corporate 05.jpg" alt="Hero BG">
+      <div class="hero-scrim"></div>
+      <div class="hero-body">
+        <img class="hero-logo" src="SVG/Logo RCM.svg" alt="RCM Rental Car Management">
+        <p class="hero-title">Governança,<br>Estrutura e Escala<br>para Ativos Automotivos</p>
+        <p class="hero-sub">Estruturamos ativos automotivos nos EUA com inteligência operacional, curadoria estratégica e acompanhamento contínuo.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary">Começar agora</button>
+          <button class="btn btn-outline-light">Ver demonstração</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KPI DASHBOARD -->
+  <section class="ds-section" id="kpi">
+    <div class="section-header">
+      <span class="section-number">20</span>
+      <h2 class="section-title">KPI Dashboard</h2>
+      <span class="section-desc">Métricas e indicadores ERP / CRM</span>
+    </div>
+    <div class="kpi-grid" style="margin-bottom:var(--space-6);">
+      <div class="kpi-card">
+        <div class="kpi-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h5l2 3v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <div class="kpi-label">Veículos Ativos</div>
+        <div class="kpi-value">248</div>
+        <div class="kpi-delta up">▲ 12% este mês</div>
+        <div class="kpi-sparkline">
+          <div class="kpi-bar" style="height:40%"></div>
+          <div class="kpi-bar" style="height:55%"></div>
+          <div class="kpi-bar hi" style="height:50%"></div>
+          <div class="kpi-bar" style="height:70%"></div>
+          <div class="kpi-bar hi" style="height:65%"></div>
+          <div class="kpi-bar" style="height:80%"></div>
+          <div class="kpi-bar hi" style="height:100%"></div>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="kpi-label">Clientes Ativos</div>
+        <div class="kpi-value">1.340</div>
+        <div class="kpi-delta up">▲ 8% este mês</div>
+        <div class="kpi-sparkline">
+          <div class="kpi-bar" style="height:50%"></div>
+          <div class="kpi-bar hi" style="height:60%"></div>
+          <div class="kpi-bar" style="height:55%"></div>
+          <div class="kpi-bar hi" style="height:75%"></div>
+          <div class="kpi-bar" style="height:70%"></div>
+          <div class="kpi-bar hi" style="height:90%"></div>
+          <div class="kpi-bar" style="height:100%"></div>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div class="kpi-label">Receita Mensal</div>
+        <div class="kpi-value gold">R$ 284K</div>
+        <div class="kpi-delta up">▲ 23% vs. anterior</div>
+        <div class="kpi-sparkline">
+          <div class="kpi-bar" style="height:35%"></div>
+          <div class="kpi-bar" style="height:50%"></div>
+          <div class="kpi-bar hi" style="height:48%"></div>
+          <div class="kpi-bar" style="height:65%"></div>
+          <div class="kpi-bar hi" style="height:80%"></div>
+          <div class="kpi-bar" style="height:75%"></div>
+          <div class="kpi-bar hi" style="height:100%"></div>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="kpi-label">Taxa de Ocupação</div>
+        <div class="kpi-value">87%</div>
+        <div class="kpi-delta down">▼ 3% vs. anterior</div>
+        <div class="kpi-sparkline">
+          <div class="kpi-bar hi" style="height:90%"></div>
+          <div class="kpi-bar" style="height:85%"></div>
+          <div class="kpi-bar hi" style="height:100%"></div>
+          <div class="kpi-bar" style="height:92%"></div>
+          <div class="kpi-bar hi" style="height:88%"></div>
+          <div class="kpi-bar" style="height:80%"></div>
+          <div class="kpi-bar" style="height:87%"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL -->
+  <section class="ds-section" id="modal">
+    <div class="section-header">
+      <span class="section-number">21</span>
+      <h2 class="section-title">Modal / Dialog</h2>
+      <span class="section-desc">Confirmações, formulários e alertas em overlay</span>
+    </div>
+    <div class="grid-2">
+      <div class="modal-demo">
+        <div class="modal-scrim"></div>
+        <div class="modal-box">
+          <div class="modal-head">
+            <span class="modal-title">Confirmar Locação</span>
+            <button class="modal-close" aria-label="Fechar">✕</button>
+          </div>
+          <div class="modal-body-txt">Deseja confirmar a locação do veículo <strong>Toyota Corolla XEI · ABC-1234</strong> para o cliente <strong>Eduardo Marques</strong> no período de 5 a 12 de julho?</div>
+          <div class="modal-foot">
+            <button class="btn btn-outline">Cancelar</button>
+            <button class="btn btn-primary">Confirmar</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-demo">
+        <div class="modal-scrim"></div>
+        <div class="modal-box">
+          <div class="modal-head">
+            <span class="modal-title">Novo Cliente</span>
+            <button class="modal-close" aria-label="Fechar">✕</button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-2) 0 var(--space-4);">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3);">
+              <div class="input-group"><label class="input-label" for="modal-nome">Nome</label><input id="modal-nome" class="input" placeholder="João Silva" readonly></div>
+              <div class="input-group"><label class="input-label" for="modal-cpf">CPF</label><input id="modal-cpf" class="input" placeholder="000.000.000-00" readonly></div>
+            </div>
+            <div class="input-group"><label class="input-label" for="modal-email">E-mail</label><input id="modal-email" class="input" placeholder="joao@email.com" readonly></div>
+            <div class="input-group"><label class="input-label" for="modal-telefone">Telefone</label><input id="modal-telefone" class="input" placeholder="(11) 99999-9999" readonly></div>
+          </div>
+          <div class="modal-foot">
+            <button class="btn btn-outline">Cancelar</button>
+            <button class="btn btn-primary">Cadastrar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEPPER -->
+  <section class="ds-section" id="stepper">
+    <div class="section-header">
+      <span class="section-number">22</span>
+      <h2 class="section-title">Stepper</h2>
+      <span class="section-desc">Fluxo em etapas — locação, onboarding, checkout</span>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;gap:var(--space-8);">
+      <div>
+        <p style="font-size:var(--text-xs);font-weight:var(--weight-bold);letter-spacing:var(--tracking-widest);text-transform:uppercase;color:var(--color-text-muted);margin-bottom:var(--space-5);">Etapa 2 de 4 — Nova Locação</p>
+        <div class="stepper-row">
+          <div class="step-item done">
+            <div class="step-circle">✓</div>
+          </div>
+          <div class="step-line done"></div>
+          <div class="step-item active">
+            <div class="step-circle">2</div>
+          </div>
+          <div class="step-line"></div>
+          <div class="step-item">
+            <div class="step-circle">3</div>
+          </div>
+          <div class="step-line"></div>
+          <div class="step-item">
+            <div class="step-circle">4</div>
+          </div>
+        </div>
+        <div class="stepper-labels">
+          <div class="step-name done" style="flex:1;text-align:left;">Cliente</div>
+          <div class="step-name active" style="flex:1;text-align:center;">Veículo</div>
+          <div class="step-name" style="flex:1;text-align:center;">Período</div>
+          <div class="step-name" style="flex:1;text-align:right;">Revisão</div>
+        </div>
+      </div>
+      <div class="card" style="background:var(--color-surface);border-color:rgba(196,164,124,0.2);">
+        <p style="font-size:var(--text-xs);font-weight:var(--weight-bold);letter-spacing:var(--tracking-widest);text-transform:uppercase;color:var(--color-primary);margin-bottom:var(--space-4);">Seleção de Veículo</p>
+        <div class="grid-2" style="gap:var(--space-3);">
+          <div class="card" style="border-color:var(--color-primary);background:rgba(196,164,124,0.05);cursor:pointer;">
+            <div style="display:flex;justify-content:space-between;align-items:start;"><div><div style="font-weight:var(--weight-bold);margin-bottom:var(--space-1);">Toyota Corolla XEI</div><div style="font-size:var(--text-xs);color:var(--color-text-muted);">Sedan · ABC-1234</div></div><span class="badge badge-success">Disponível</span></div>
+            <div style="margin-top:var(--space-3);font-size:var(--text-xs);color:var(--color-primary);font-weight:var(--weight-bold);">R$ 180 / dia</div>
+          </div>
+          <div class="card" style="cursor:pointer;">
+            <div style="display:flex;justify-content:space-between;align-items:start;"><div><div style="font-weight:var(--weight-bold);margin-bottom:var(--space-1);">Honda CR-V EX</div><div style="font-size:var(--text-xs);color:var(--color-text-muted);">SUV · DEF-5678</div></div><span class="badge badge-warning">Em uso</span></div>
+            <div style="margin-top:var(--space-3);font-size:var(--text-xs);color:var(--color-text-muted);font-weight:var(--weight-bold);">R$ 260 / dia</div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:var(--space-3);margin-top:var(--space-5);">
+          <button class="btn btn-outline">Voltar</button>
+          <button class="btn btn-primary">Próximo: Período</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="ds-section" id="timeline">
+    <div class="section-header">
+      <span class="section-number">23</span>
+      <h2 class="section-title">Timeline</h2>
+      <span class="section-desc">Histórico de atividades CRM</span>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <p style="font-size:var(--text-xs);font-weight:var(--weight-bold);letter-spacing:var(--tracking-widest);text-transform:uppercase;color:var(--color-text-muted);margin-bottom:var(--space-5);">Eduardo Marques · Histórico</p>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot fill"></div>
+            <div class="tl-time">Hoje, 09:42</div>
+            <div class="tl-event">Locação confirmada</div>
+            <div class="tl-desc">Toyota Corolla XEI — 5 a 12 jul. Valor: R$ 1.260</div>
+            <div style="margin-top:var(--space-1);"><span class="badge badge-success">Confirmado</span></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot fill"></div>
+            <div class="tl-time">Ontem, 15:30</div>
+            <div class="tl-event">Proposta enviada</div>
+            <div class="tl-desc">E-mail de proposta enviado para eduardo@email.com</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-time">28 jun, 11:05</div>
+            <div class="tl-event">Primeiro contato</div>
+            <div class="tl-desc">Lead captado via formulário do site. Interesse em sedan executivo.</div>
+            <div style="margin-top:var(--space-1);"><span class="badge badge-primary">Novo Lead</span></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-time">15 mai, 08:00</div>
+            <div class="tl-event">Cadastro realizado</div>
+            <div class="tl-desc">Cliente cadastrado na plataforma RCM.</div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <p style="font-size:var(--text-xs);font-weight:var(--weight-bold);letter-spacing:var(--tracking-widest);text-transform:uppercase;color:var(--color-text-muted);margin-bottom:var(--space-5);">Frota · Últimas Atualizações</p>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot fill"></div>
+            <div class="tl-time">03 jun, 10:15</div>
+            <div class="tl-event">Revisão concluída</div>
+            <div class="tl-desc">Jeep Renegade GHI-9012 liberado para locação após revisão de 15.000 km.</div>
+            <div style="margin-top:var(--space-1);"><span class="badge badge-success">Disponível</span></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot fill"></div>
+            <div class="tl-time">01 jun, 14:00</div>
+            <div class="tl-event">Entrada em manutenção</div>
+            <div class="tl-desc">GHI-9012 encaminhado para revisão preventiva.</div>
+            <div style="margin-top:var(--space-1);"><span class="badge badge-error">Manutenção</span></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-time">29 mai, 09:30</div>
+            <div class="tl-event">Novo veículo adicionado</div>
+            <div class="tl-desc">Mercedes-Benz CLA 200 · JKL-3456 incorporado à frota Premium.</div>
+            <div style="margin-top:var(--space-1);"><span class="badge badge-gold">Premium</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIPELINE -->
+  <section class="ds-section" id="pipeline">
+    <div class="section-header">
+      <span class="section-number">24</span>
+      <h2 class="section-title">Pipeline</h2>
+      <span class="section-desc">Kanban de leads e oportunidades CRM</span>
+    </div>
+    <div class="card">
+      <div class="pipeline">
+        <div class="pipe-col">
+          <div class="pipe-col-head" style="background:rgba(196,164,124,0.1);color:var(--color-primary-dark);">
+            Leads <span class="pipe-count">4</span>
+          </div>
+          <div class="pipe-card">
+            <div class="pipe-card-name">Carlos Menezes</div>
+            <div class="pipe-card-meta">Sedan · Site</div>
+            <div class="pipe-card-val">R$ 900 est.</div>
+          </div>
+          <div class="pipe-card">
+            <div class="pipe-card-name">Ana Beatriz Lima</div>
+            <div class="pipe-card-meta">SUV · Indicação</div>
+            <div class="pipe-card-val">R$ 1.500 est.</div>
+          </div>
+          <div class="pipe-card">
+            <div class="pipe-card-name">Grupo Alves S.A.</div>
+            <div class="pipe-card-meta">Frota · E-mail</div>
+            <div class="pipe-card-val">R$ 12.000 est.</div>
+          </div>
+        </div>
+        <div class="pipe-col">
+          <div class="pipe-col-head" style="background:rgba(90,46,10,0.08);color:var(--color-secondary);">
+            Contato <span class="pipe-count">3</span>
+          </div>
+          <div class="pipe-card">
+            <div class="pipe-card-name">Eduardo Marques</div>
+            <div class="pipe-card-meta">Sedan · Retorno</div>
+            <div class="pipe-card-val">R$ 1.260</div>
+          </div>
+          <div class="pipe-card">
+            <div class="pipe-card-name">Roberta Souza</div>
+            <div class="pipe-card-meta">SUV Premium</div>
+            <div class="pipe-card-val">R$ 2.800 est.</div>
+          </div>
+        </div>
+        <div class="pipe-col">
+          <div class="pipe-col-head" style="background:rgba(45,106,79,0.1);color:var(--color-success);">
+            Proposta <span class="pipe-count">2</span>
+          </div>
+          <div class="pipe-card">
+            <div class="pipe-card-name">Tech Solutions Ltda.</div>
+            <div class="pipe-card-meta">Frota 8 veículos</div>
+            <div class="pipe-card-val">R$ 18.400</div>
+          </div>
+          <div class="pipe-card">
+            <div class="pipe-card-name">Fernanda Costa</div>
+            <div class="pipe-card-meta">Premium · 15 dias</div>
+            <div class="pipe-card-val">R$ 3.900</div>
+          </div>
+        </div>
+        <div class="pipe-col">
+          <div class="pipe-col-head" style="background:rgba(196,164,124,0.18);color:var(--color-primary-dark);">
+            Fechado <span class="pipe-count">5</span>
+          </div>
+          <div class="pipe-card" style="border-left:3px solid var(--color-primary);">
+            <div class="pipe-card-name">Marcos Oliveira</div>
+            <div class="pipe-card-meta">Sedan · 7 dias</div>
+            <div class="pipe-card-val">R$ 1.260 ✓</div>
+          </div>
+          <div class="pipe-card" style="border-left:3px solid var(--color-primary);">
+            <div class="pipe-card-name">Global Fleet Corp.</div>
+            <div class="pipe-card-meta">Frota 20 veíc.</div>
+            <div class="pipe-card-val">R$ 48.000 ✓</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EMPTY STATE -->
+  <section class="ds-section" id="empty">
+    <div class="section-header">
+      <span class="section-number">25</span>
+      <h2 class="section-title">Estado Vazio</h2>
+      <span class="section-desc">Sem dados, sem resultados, erro</span>
+    </div>
+    <div class="grid-3">
+      <div class="empty-state">
+        <div class="empty-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h5l2 3v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <div class="empty-title">Nenhum veículo</div>
+        <div class="empty-desc">Sua frota ainda não tem veículos cadastrados. Adicione o primeiro para começar.</div>
+        <button class="btn btn-primary">Adicionar veículo</button>
+      </div>
+      <div class="empty-state">
+        <div class="empty-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        </div>
+        <div class="empty-title">Sem resultados</div>
+        <div class="empty-desc">Nenhum cliente encontrado para a busca realizada. Tente outros termos.</div>
+        <button class="btn btn-outline">Limpar filtros</button>
+      </div>
+      <div class="empty-state" style="border-color:rgba(155,34,38,0.25);">
+        <div class="empty-icon" style="background:rgba(155,34,38,0.08);">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--color-error)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <div class="empty-title">Erro ao carregar</div>
+        <div class="empty-desc">Não foi possível carregar os dados. Verifique sua conexão e tente novamente.</div>
+        <button class="btn btn-outline">Tentar novamente</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="ds-section" id="pricing">
+    <div class="section-header">
+      <span class="section-number">26</span>
+      <h2 class="section-title">Pricing</h2>
+      <span class="section-desc">Planos e tabela de preços — site e landing page</span>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-plan">Essencial</div>
+        <div class="pricing-price">
+          <span class="pricing-currency">R$</span>
+          <span class="pricing-amount">297</span>
+        </div>
+        <div class="pricing-period">por mês · até 20 veículos</div>
+        <ul class="pricing-features">
+          <li class="pf"><span class="pf-check"><svg width="9" height="9" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>Gestão de frota</li>
+          <li class="pf"><span class="pf-check"><svg width="9" height="9" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>Cadastro de clientes</li>
+          <li class="pf"><span class="pf-check"><svg width="9" height="9" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>Relatórios básicos</li>
+          <li class="pf off"><span class="pf-check"><svg width="9" height="9" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>CRM avançado</li>
+          <li class="pf off"><span class="pf-check"><svg width="9" height="9" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>API &amp; Integrações</li>
+        </ul>
+        <button class="btn btn-outline" style="width:100%;">Começar grátis</button>
+      </div>
+      <div class="pricing-card featured">
+        <span class="pricing-badge">Mais popular</span>
+        <div class="pricing-plan">Profissional</div>
+        <div class="pricing-price">
+          <span class="pricing-currency">R$</span>
+          <span class="pricing-amount">697</span>
+        </div>
+        <div class="pricing-period" style="color:rgba(238,236,232,0.5);">por mês · até 80 veículos</div>
+        <ul class="pricing-features">
+          <li class="pf"><span class="pf-check"><svg width="9" height="9" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>Tudo do Essencial</li>
+          <li class="pf"><span class="pf-check"><svg width="9" height="9" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>CRM com pipeline</li>
+          <li class="pf"><span class="pf-check"><svg width="9" height="9" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>Dashboard KPI</li>
+          <li class="pf"><span class="pf-check"><svg width="9" height="9" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>Relatórios avançados</li>
+          <li class="pf off"><span class="pf-check"><svg width="9" height="9" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>API &amp; Integrações</li>
+        </ul>
+        <button class="btn btn-primary" style="width:100%;">Assinar agora</button>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-plan">Enterprise</div>
+        <div class="pricing-price">
+          <span class="pricing-currency" style="font-size:var(--text-xl);">Sob</span>
+          <span class="pricing-amount" style="font-size:var(--text-3xl);">Consulta</span>
+        </div>
+        <div class="pricing-period">frota ilimitada · SLA dedicado</div>
+        <ul class="pricing-features">
+          <li class="pf"><span class="pf-check"><svg width="9" height="9" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>Tudo do Profissional</li>
+          <li class="pf"><span class="pf-check"><svg width="9" height="9" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>API &amp; Webhooks</li>
+          <li class="pf"><span class="pf-check"><svg width="9" height="9" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>SSO &amp; Permissões</li>
+          <li class="pf"><span class="pf-check"><svg width="9" height="9" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>Suporte prioritário</li>
+          <li class="pf"><span class="pf-check"><svg width="9" height="9" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>Onboarding dedicado</li>
+        </ul>
+        <button class="btn btn-outline" style="width:100%;">Falar com vendas</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="ds-section" id="cta">
+    <div class="section-header">
+      <span class="section-number">27</span>
+      <h2 class="section-title">CTA Banner</h2>
+      <span class="section-desc">Chamada para ação — site e landing page</span>
+    </div>
+    <div class="cta-banner">
+      <div class="cta-deco"></div>
+      <div class="cta-text">
+        <p class="cta-eyebrow">Pronto para transformar sua locadora?</p>
+        <h2 class="cta-title">Gerencie sua frota com inteligência e escala</h2>
+        <p class="cta-sub">Junte-se a mais de 300 locadoras que confiam na RCM para operar com excelência, do primeiro lead ao fechamento do contrato.</p>
+        <div class="cta-actions">
+          <button class="btn btn-primary">Começar gratuitamente</button>
+          <button class="btn btn-outline-light">Agendar demonstração</button>
+        </div>
+      </div>
+      <div class="cta-side">
+        <div class="cta-stat">
+          <div class="cta-stat-val">+300</div>
+          <div class="cta-stat-lbl">Locadoras</div>
+        </div>
+        <div class="cta-stat">
+          <div class="cta-stat-val">98%</div>
+          <div class="cta-stat-lbl">Satisfação</div>
+        </div>
+        <div class="cta-stat">
+          <div class="cta-stat-val">15k+</div>
+          <div class="cta-stat-lbl">Veículos</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 28. CSS VARIABLES -->
+  <section class="ds-section" id="css-vars">
+    <div class="section-header">
+      <span class="section-number">28</span>
+      <h2 class="section-title">CSS Variables</h2>
+    </div>
+
+    <div class="code-block">
+      <button class="copy-btn" id="copyBtn" onclick="copyCSS()">Copiar CSS</button>
+      <pre id="cssCode"><span class="code-comment">/* ───────────────────────────────────────
+   RCM Design System — CSS Custom Properties
+   Version 1.0 · 2026
+─────────────────────────────────────── */</span>
+
+:root {
+
+  <span class="code-comment">/* ── Brand Colors ── */</span>
+  <span class="code-prop">--color-primary</span>:          <span class="code-val">#C4A47C</span>;
+  <span class="code-prop">--color-primary-light</span>:    <span class="code-val">#D6BFA0</span>;
+  <span class="code-prop">--color-primary-dark</span>:     <span class="code-val">#A8865A</span>;
+  <span class="code-prop">--color-secondary</span>:        <span class="code-val">#5A2E0A</span>;
+  <span class="code-prop">--color-secondary-light</span>:  <span class="code-val">#7A4422</span>;
+  <span class="code-prop">--color-secondary-dark</span>:   <span class="code-val">#3E1E04</span>;
+
+  <span class="code-comment">/* ── Neutral ── */</span>
+  <span class="code-prop">--color-dark</span>:             <span class="code-val">#180E07</span>;
+  <span class="code-prop">--color-dark-medium</span>:      <span class="code-val">#2C2C2C</span>;
+  <span class="code-prop">--color-black</span>:            <span class="code-val">#080806</span>;
+  <span class="code-prop">--color-off-white</span>:        <span class="code-val">#EEECE8</span>;
+  <span class="code-prop">--color-white</span>:            <span class="code-val">#FFFFFF</span>;
+  <span class="code-prop">--color-surface</span>:          <span class="code-val">#F5F3EF</span>;
+  <span class="code-prop">--color-border</span>:           <span class="code-val">#E2DDD5</span>;
+  <span class="code-prop">--color-border-strong</span>:    <span class="code-val">#C9C2B6</span>;
+
+  <span class="code-comment">/* ── Semantic ── */</span>
+  <span class="code-prop">--color-success</span>:          <span class="code-val">#2D6A4F</span>;
+  <span class="code-prop">--color-success-bg</span>:       <span class="code-val">#D8F3DC</span>;
+  <span class="code-prop">--color-warning</span>:          <span class="code-val">#B5850A</span>;
+  <span class="code-prop">--color-warning-bg</span>:       <span class="code-val">#FFF3CD</span>;
+  <span class="code-prop">--color-error</span>:            <span class="code-val">#9B2226</span>;
+  <span class="code-prop">--color-error-bg</span>:         <span class="code-val">#FFE0E0</span>;
+  <span class="code-prop">--color-info</span>:             <span class="code-val">#1D4E89</span>;
+  <span class="code-prop">--color-info-bg</span>:          <span class="code-val">#D6E4F7</span>;
+
+  <span class="code-comment">/* ── Text ── */</span>
+  <span class="code-prop">--color-text-primary</span>:     <span class="code-val">#180E07</span>;
+  <span class="code-prop">--color-text-secondary</span>:   <span class="code-val">#5A2E0A</span>;
+  <span class="code-prop">--color-text-muted</span>:       <span class="code-val">#7A6755</span>;
+  <span class="code-prop">--color-text-inverse</span>:     <span class="code-val">#EEECE8</span>;
+  <span class="code-prop">--color-text-gold</span>:        <span class="code-val">#C4A47C</span>;
+
+  <span class="code-comment">/* ── Gradients ── */</span>
+  <span class="code-prop">--gradient-gold</span>:          <span class="code-val">linear-gradient(135deg, #C4A47C 0%, #A8865A 50%, #C4A47C 100%)</span>;
+  <span class="code-prop">--gradient-dark-luxury</span>:   <span class="code-val">linear-gradient(135deg, #180E07 0%, #2C1A0A 40%, #3E2010 100%)</span>;
+  <span class="code-prop">--gradient-dark-gold</span>:     <span class="code-val">linear-gradient(135deg, #180E07 0%, #3E2010 50%, #C4A47C 100%)</span>;
+  <span class="code-prop">--gradient-brown</span>:         <span class="code-val">linear-gradient(135deg, #5A2E0A 0%, #3E1E04 100%)</span>;
+  <span class="code-prop">--gradient-champagne</span>:     <span class="code-val">linear-gradient(135deg, #EEECE8 0%, #C4A47C 100%)</span>;
+
+  <span class="code-comment">/* ── Typography ── */</span>
+  <span class="code-prop">--font-brand</span>:             <span class="code-val">'SharpSans', 'Inter', sans-serif</span>;
+  <span class="code-prop">--font-body</span>:              <span class="code-val">'SharpSans', 'Inter', sans-serif</span>;
+  <span class="code-prop">--font-mono</span>:              <span class="code-val">'JetBrains Mono', 'Consolas', monospace</span>;
+
+  <span class="code-comment">/* ── Type Scale ── */</span>
+  <span class="code-prop">--text-xs</span>:    <span class="code-val">11px</span>;
+  <span class="code-prop">--text-sm</span>:    <span class="code-val">13px</span>;
+  <span class="code-prop">--text-base</span>:  <span class="code-val">15px</span>;
+  <span class="code-prop">--text-md</span>:    <span class="code-val">17px</span>;
+  <span class="code-prop">--text-lg</span>:    <span class="code-val">20px</span>;
+  <span class="code-prop">--text-xl</span>:    <span class="code-val">24px</span>;
+  <span class="code-prop">--text-2xl</span>:   <span class="code-val">30px</span>;
+  <span class="code-prop">--text-3xl</span>:   <span class="code-val">38px</span>;
+  <span class="code-prop">--text-4xl</span>:   <span class="code-val">48px</span>;
+  <span class="code-prop">--text-5xl</span>:   <span class="code-val">64px</span>;
+  <span class="code-prop">--text-6xl</span>:   <span class="code-val">80px</span>;
+
+  <span class="code-comment">/* ── Font Weights ── */</span>
+  <span class="code-prop">--weight-light</span>:   <span class="code-val">300</span>;
+  <span class="code-prop">--weight-book</span>:    <span class="code-val">400</span>;
+  <span class="code-prop">--weight-bold</span>:    <span class="code-val">700</span>;
+
+  <span class="code-comment">/* ── Line Heights ── */</span>
+  <span class="code-prop">--leading-tight</span>:   <span class="code-val">1.15</span>;
+  <span class="code-prop">--leading-snug</span>:    <span class="code-val">1.3</span>;
+  <span class="code-prop">--leading-normal</span>:  <span class="code-val">1.5</span>;
+  <span class="code-prop">--leading-relaxed</span>: <span class="code-val">1.7</span>;
+
+  <span class="code-comment">/* ── Letter Spacing ── */</span>
+  <span class="code-prop">--tracking-tighter</span>: <span class="code-val">-0.03em</span>;
+  <span class="code-prop">--tracking-tight</span>:   <span class="code-val">-0.01em</span>;
+  <span class="code-prop">--tracking-normal</span>:   <span class="code-val">0em</span>;
+  <span class="code-prop">--tracking-wide</span>:     <span class="code-val">0.04em</span>;
+  <span class="code-prop">--tracking-wider</span>:    <span class="code-val">0.08em</span>;
+  <span class="code-prop">--tracking-widest</span>:   <span class="code-val">0.16em</span>;
+
+  <span class="code-comment">/* ── Spacing (base 4px) ── */</span>
+  <span class="code-prop">--space-1</span>:   <span class="code-val">4px</span>;
+  <span class="code-prop">--space-2</span>:   <span class="code-val">8px</span>;
+  <span class="code-prop">--space-3</span>:   <span class="code-val">12px</span>;
+  <span class="code-prop">--space-4</span>:   <span class="code-val">16px</span>;
+  <span class="code-prop">--space-5</span>:   <span class="code-val">20px</span>;
+  <span class="code-prop">--space-6</span>:   <span class="code-val">24px</span>;
+  <span class="code-prop">--space-8</span>:   <span class="code-val">32px</span>;
+  <span class="code-prop">--space-10</span>:  <span class="code-val">40px</span>;
+  <span class="code-prop">--space-12</span>:  <span class="code-val">48px</span>;
+  <span class="code-prop">--space-14</span>:  <span class="code-val">56px</span>;
+  <span class="code-prop">--space-16</span>:  <span class="code-val">64px</span>;
+  <span class="code-prop">--space-20</span>:  <span class="code-val">80px</span>;
+  <span class="code-prop">--space-24</span>:  <span class="code-val">96px</span>;
+  <span class="code-prop">--space-32</span>: <span class="code-val">128px</span>;
+
+  <span class="code-comment">/* ── Border Radius ── */</span>
+  <span class="code-prop">--radius-none</span>:   <span class="code-val">0px</span>;
+  <span class="code-prop">--radius-xs</span>:     <span class="code-val">2px</span>;
+  <span class="code-prop">--radius-sm</span>:     <span class="code-val">4px</span>;
+  <span class="code-prop">--radius-md</span>:     <span class="code-val">8px</span>;
+  <span class="code-prop">--radius-lg</span>:     <span class="code-val">12px</span>;
+  <span class="code-prop">--radius-xl</span>:     <span class="code-val">16px</span>;
+  <span class="code-prop">--radius-2xl</span>:    <span class="code-val">24px</span>;
+  <span class="code-prop">--radius-full</span>:   <span class="code-val">9999px</span>;
+
+  <span class="code-comment">/* ── Shadows ── */</span>
+  <span class="code-prop">--shadow-xs</span>:  <span class="code-val">0 1px 2px 0 rgba(24,14,7,.06)</span>;
+  <span class="code-prop">--shadow-sm</span>:  <span class="code-val">0 2px 4px 0 rgba(24,14,7,.08), 0 1px 2px -1px rgba(24,14,7,.06)</span>;
+  <span class="code-prop">--shadow-md</span>:  <span class="code-val">0 4px 12px -2px rgba(24,14,7,.12), 0 2px 6px -2px rgba(24,14,7,.08)</span>;
+  <span class="code-prop">--shadow-lg</span>:  <span class="code-val">0 8px 24px -4px rgba(24,14,7,.16), 0 4px 10px -4px rgba(24,14,7,.10)</span>;
+  <span class="code-prop">--shadow-xl</span>:  <span class="code-val">0 16px 40px -6px rgba(24,14,7,.20), 0 8px 16px -6px rgba(24,14,7,.12)</span>;
+  <span class="code-prop">--shadow-2xl</span>: <span class="code-val">0 32px 64px -8px rgba(24,14,7,.28)</span>;
+  <span class="code-prop">--shadow-gold</span>: <span class="code-val">0 4px 24px -4px rgba(196,164,124,.40)</span>;
+  <span class="code-prop">--shadow-inset</span>: <span class="code-val">inset 0 2px 4px 0 rgba(24,14,7,.08)</span>;
+
+  <span class="code-comment">/* ── Motion ── */</span>
+  <span class="code-prop">--duration-instant</span>:  <span class="code-val">50ms</span>;
+  <span class="code-prop">--duration-fast</span>:    <span class="code-val">150ms</span>;
+  <span class="code-prop">--duration-normal</span>:  <span class="code-val">250ms</span>;
+  <span class="code-prop">--duration-slow</span>:    <span class="code-val">400ms</span>;
+  <span class="code-prop">--duration-slower</span>:  <span class="code-val">600ms</span>;
+  <span class="code-prop">--ease-default</span>:     <span class="code-val">cubic-bezier(0.4, 0, 0.2, 1)</span>;
+  <span class="code-prop">--ease-in</span>:          <span class="code-val">cubic-bezier(0.4, 0, 1, 1)</span>;
+  <span class="code-prop">--ease-out</span>:         <span class="code-val">cubic-bezier(0, 0, 0.2, 1)</span>;
+  <span class="code-prop">--ease-bounce</span>:      <span class="code-val">cubic-bezier(0.34, 1.56, 0.64, 1)</span>;
+
+  <span class="code-comment">/* ── Z-Index ── */</span>
+  <span class="code-prop">--z-base</span>:    <span class="code-val">0</span>;
+  <span class="code-prop">--z-raised</span>:  <span class="code-val">10</span>;
+  <span class="code-prop">--z-overlay</span>: <span class="code-val">100</span>;
+  <span class="code-prop">--z-modal</span>:   <span class="code-val">200</span>;
+  <span class="code-prop">--z-toast</span>:   <span class="code-val">300</span>;
+  <span class="code-prop">--z-nav</span>:     <span class="code-val">400</span>;
+}</pre>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       29. DOCUMENTAÇÃO PARA DEVS
+  ══════════════════════════════════════════ -->
+  <section class="ds-section" id="docs-quickstart">
+    <div class="section-header">
+      <span class="section-number">29</span>
+      <h2 class="section-title">Documentação</h2>
+      <span class="section-desc">Guia completo de implementação para desenvolvedores</span>
+    </div>
+
+    <!-- Hero da doc -->
+    <div class="doc-hero">
+      <div class="doc-hero-label">RCM Design System · v1.0 · 2026</div>
+      <div class="doc-hero-title">Guia do Desenvolvedor</div>
+      <div class="doc-hero-sub">Tudo que você precisa para implementar o Design System RCM com consistência em qualquer stack — tokens, componentes, animações e convenções de código.</div>
+      <div class="doc-hero-badges">
+        <span class="doc-hero-badge">105 CSS Tokens</span>
+        <span class="doc-hero-badge">Sharp Sans</span>
+        <span class="doc-hero-badge">28 Componentes</span>
+        <span class="doc-hero-badge">Scroll-Reveal System</span>
+        <span class="doc-hero-badge">Glassmorphism</span>
+        <span class="doc-hero-badge">WCAG 2.1 AA</span>
+      </div>
+    </div>
+
+    <!-- Quick Start -->
+    <h2 class="doc-h2">⚡ Quick Start</h2>
+    <div class="doc-callout tip">
+      <span class="doc-callout-icon">💡</span>
+      <span>O Design System é distribuído como um único arquivo CSS de tokens + um arquivo de componentes. Nenhuma dependência externa obrigatória.</span>
+    </div>
+
+    <div class="doc-steps">
+      <div class="doc-step">
+        <div class="doc-step-num"></div>
+        <div class="doc-step-body">
+          <div class="doc-step-title">Importe a fonte Sharp Sans</div>
+          <div class="doc-step-desc">Declare os @font-face antes de qualquer outra regra CSS. Os arquivos .otf ficam em <code style="font-family:monospace;font-size:12px;background:rgba(196,164,124,0.10);color:var(--color-primary-dark);padding:2px 6px;border-radius:4px;">Brand Design System/Tipografia/</code></div>
+        </div>
+      </div>
+      <div class="doc-step">
+        <div class="doc-step-num"></div>
+        <div class="doc-step-body">
+          <div class="doc-step-title">Adicione os CSS Custom Properties ao :root</div>
+          <div class="doc-step-desc">Copie o bloco completo da seção <strong>CSS Variables (seção 28)</strong>. Todos os tokens de cor, tipografia, espaçamento, sombra e motion estão declarados ali.</div>
+        </div>
+      </div>
+      <div class="doc-step">
+        <div class="doc-step-num"></div>
+        <div class="doc-step-body">
+          <div class="doc-step-title">Adicione o script de scroll-reveal</div>
+          <div class="doc-step-desc">Cole o bloco JS de IntersectionObserver (ver seção Animações). Ele inicializa automaticamente após o DOM carregar, sem dependências externas.</div>
+        </div>
+      </div>
+      <div class="doc-step">
+        <div class="doc-step-num"></div>
+        <div class="doc-step-body">
+          <div class="doc-step-title">Use as classes do componente</div>
+          <div class="doc-step-desc">Cada componente desta documentação tem um botão <strong>"Copiar Código"</strong> que exporta o HTML do componente pronto para colar.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="code-block" style="margin-bottom:var(--space-8);">
+<pre><span class="code-comment">/* 1. Importar no topo do seu CSS principal */</span>
+<span class="code-prop">@import</span> <span class="code-val">'rcm-tokens.css'</span>;
+
+<span class="code-comment">/* 2. Reset recomendado */</span>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font-brand), sans-serif;
+  font-size: var(--text-base);
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+}
+
+<span class="code-comment">/* 3. Instanciar IntersectionObserver de reveal (ver seção Animações) */</span></pre>
+    </div>
+  </section>
+
+  <!-- TOKENS -->
+  <section class="ds-section" id="docs-tokens">
+    <h2 class="doc-h2">🎨 Tokens de Design</h2>
+    <p class="doc-p">Os tokens são a camada de abstração entre o visual e o código. Nunca use valores literais de cor, tamanho ou sombra — use sempre a variável CSS correspondente.</p>
+
+    <div class="doc-callout warn">
+      <span class="doc-callout-icon">⚠️</span>
+      <span><strong>Nunca hardcode cores.</strong> Use <code style="font-family:monospace;font-size:12px;">var(--color-primary)</code> em vez de <code style="font-family:monospace;font-size:12px;">#C4A47C</code>. Isso garante que mudanças de tema (dark mode futuro) propaguem automaticamente.</span>
+    </div>
+
+    <h3 class="doc-h3">Cores da Marca</h3>
+    <div class="card" style="margin-bottom:var(--space-6);">
+      <div class="doc-token-row">
+        <div class="doc-token-swatch" style="background:#C4A47C;"></div>
+        <span class="doc-token-name">--color-primary</span>
+        <span class="doc-token-val">#C4A47C · Gold principal</span>
+      </div>
+      <div class="doc-token-row">
+        <div class="doc-token-swatch" style="background:#D6BFA0;"></div>
+        <span class="doc-token-name">--color-primary-light</span>
+        <span class="doc-token-val">#D6BFA0 · Gold claro (hover states)</span>
+      </div>
+      <div class="doc-token-row">
+        <div class="doc-token-swatch" style="background:#A8865A;"></div>
+        <span class="doc-token-name">--color-primary-dark</span>
+        <span class="doc-token-val">#A8865A · Gold escuro (pressed states)</span>
+      </div>
+      <div class="doc-token-row">
+        <div class="doc-token-swatch" style="background:#5A2E0A;"></div>
+        <span class="doc-token-name">--color-secondary</span>
+        <span class="doc-token-val">#5A2E0A · Marrom</span>
+      </div>
+      <div class="doc-token-row">
+        <div class="doc-token-swatch" style="background:#180E07;"></div>
+        <span class="doc-token-name">--color-dark</span>
+        <span class="doc-token-val">#180E07 · Escuro principal</span>
+      </div>
+      <div class="doc-token-row">
+        <div class="doc-token-swatch" style="background:#EEECE8; border:1px solid #ddd;"></div>
+        <span class="doc-token-name">--color-off-white</span>
+        <span class="doc-token-val">#EEECE8 · Off-white (texto sobre escuro)</span>
+      </div>
+    </div>
+
+    <h3 class="doc-h3">Escala Tipográfica</h3>
+    <table class="doc-table">
+      <thead><tr><th>Token</th><th>Valor</th><th>Uso</th></tr></thead>
+      <tbody>
+        <tr><td><code>--text-xs</code></td><td>11px</td><td>Labels, badges, eyebrows</td></tr>
+        <tr><td><code>--text-sm</code></td><td>13px</td><td>Corpo secundário, captions</td></tr>
+        <tr><td><code>--text-base</code></td><td>15px</td><td>Corpo principal</td></tr>
+        <tr><td><code>--text-md</code></td><td>17px</td><td>Subtítulos, destaques</td></tr>
+        <tr><td><code>--text-lg</code></td><td>20px</td><td>Títulos de seção</td></tr>
+        <tr><td><code>--text-xl</code></td><td>24px</td><td>Headings H2</td></tr>
+        <tr><td><code>--text-2xl</code></td><td>28px</td><td>Headings H1</td></tr>
+        <tr><td><code>--text-3xl</code></td><td>34px</td><td>Display pequeno</td></tr>
+        <tr><td><code>--text-4xl</code></td><td>40px</td><td>Display médio, hero titles</td></tr>
+        <tr><td><code>--text-5xl</code></td><td>52px</td><td>Display grande</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="doc-h3">Espaçamento (Base 4px)</h3>
+    <table class="doc-table">
+      <thead><tr><th>Token</th><th>Valor</th><th>Uso típico</th></tr></thead>
+      <tbody>
+        <tr><td><code>--space-1</code></td><td>4px</td><td>Gap mínimo entre ícone e texto</td></tr>
+        <tr><td><code>--space-2</code></td><td>8px</td><td>Padding interno de badges/chips</td></tr>
+        <tr><td><code>--space-3</code></td><td>12px</td><td>Gap entre botões</td></tr>
+        <tr><td><code>--space-4</code></td><td>16px</td><td>Padding de inputs</td></tr>
+        <tr><td><code>--space-6</code></td><td>24px</td><td>Gap entre cards</td></tr>
+        <tr><td><code>--space-8</code></td><td>32px</td><td>Padding interno de cards</td></tr>
+        <tr><td><code>--space-12</code></td><td>48px</td><td>Seções internas</td></tr>
+        <tr><td><code>--space-16</code></td><td>64px</td><td>Padding hero/CTA</td></tr>
+        <tr><td><code>--space-20</code></td><td>80px</td><td>Separação entre seções</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- COMPONENTES -->
+  <section class="ds-section" id="docs-components">
+    <h2 class="doc-h2">🧩 API dos Componentes</h2>
+    <p class="doc-p">Cada componente segue a estrutura: wrapper semântico → modificadores via classes → estados via pseudo-classes e classes JS.</p>
+
+    <h3 class="doc-h3">Botões</h3>
+    <table class="doc-table">
+      <thead><tr><th>Classe</th><th>Variante</th><th>Uso</th></tr></thead>
+      <tbody>
+        <tr><td><code>.btn.btn-primary</code></td><td>Gold preenchido</td><td>CTA principal, ação positiva</td></tr>
+        <tr><td><code>.btn.btn-outline</code></td><td>Contorno escuro</td><td>Ação secundária em fundo claro</td></tr>
+        <tr><td><code>.btn.btn-outline-light</code></td><td>Contorno claro</td><td>Ação secundária em fundo escuro</td></tr>
+        <tr><td><code>.btn.btn-ghost</code></td><td>Sem borda/fundo</td><td>Ações terciárias, links-botão</td></tr>
+        <tr><td><code>.btn[disabled]</code></td><td>Desabilitado</td><td>Aplica opacity 0.45 + cursor not-allowed</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="doc-h3">Inputs</h3>
+    <table class="doc-table">
+      <thead><tr><th>Classe / Estado</th><th>Descrição</th></tr></thead>
+      <tbody>
+        <tr><td><code>.input-group</code></td><td>Wrapper obrigatório com label + campo</td></tr>
+        <tr><td><code>.input-label</code></td><td>Label acessível — sempre use <code>for</code> apontando para o <code>id</code> do campo</td></tr>
+        <tr><td><code>.input</code></td><td>Campo padrão — aplica ring dourado no :focus</td></tr>
+        <tr><td><code>.input.error</code></td><td>Estado de erro — borda vermelha + ícone</td></tr>
+        <tr><td><code>.input-hint</code></td><td>Texto auxiliar / mensagem de erro (role="alert" quando erro)</td></tr>
+      </tbody>
+    </table>
+
+    <div class="doc-do-dont">
+      <div class="doc-do">
+        <div class="doc-do-label">✓ Faça</div>
+        <p>Sempre associe label e input com <code>for</code>/<code>id</code></p>
+        <code>&lt;label class="input-label" for="nome"&gt;Nome&lt;/label&gt;
+&lt;input class="input" id="nome" type="text"&gt;</code>
+      </div>
+      <div class="doc-dont">
+        <div class="doc-dont-label">✗ Não faça</div>
+        <p>Não use placeholder como substituto de label</p>
+        <code>&lt;input class="input"
+  placeholder="Digite seu nome"&gt;</code>
+      </div>
+    </div>
+
+    <h3 class="doc-h3">Cards</h3>
+    <table class="doc-table">
+      <thead><tr><th>Classe</th><th>Descrição</th></tr></thead>
+      <tbody>
+        <tr><td><code>.card</code></td><td>Card genérico — fundo branco, borda, sombra xs, radius lg</td></tr>
+        <tr><td><code>.card-demo</code></td><td>Card de produto/veículo com glassmorphism (blur 12px)</td></tr>
+        <tr><td><code>.card-demo[style*="rgba(24"]</code></td><td>Variante escura — use inline style para override de background</td></tr>
+        <tr><td><code>.card:hover</code></td><td>Automaticamente eleva shadow e sobe 3px via transform</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ANIMAÇÕES -->
+  <section class="ds-section" id="docs-animations">
+    <h2 class="doc-h2">✨ Sistema de Animações</h2>
+    <p class="doc-p">O RCM DS usa dois mecanismos de animação: <strong>Scroll-Reveal</strong> via IntersectionObserver e <strong>Parallax</strong> para o fundo do Hero. Ambos respeitam a performance (RAF + passive scroll) e não bloqueiam o thread principal.</p>
+
+    <div class="doc-grid-2">
+      <div class="doc-card">
+        <div class="doc-card-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </div>
+        <div class="doc-card-title">Scroll-Reveal (IntersectionObserver)</div>
+        <div class="doc-card-desc">Elementos iniciam com <code style="font-family:monospace;font-size:12px;background:rgba(196,164,124,0.10);color:var(--color-primary-dark);padding:2px 4px;border-radius:3px;">opacity:0 + translateY(38px)</code> e a classe <code style="font-family:monospace;font-size:12px;background:rgba(196,164,124,0.10);color:var(--color-primary-dark);padding:2px 4px;border-radius:3px;">.will-reveal</code> é adicionada via JS. Quando a seção entra no viewport (threshold 12%), o observer adiciona <code style="font-family:monospace;font-size:12px;background:rgba(196,164,124,0.10);color:var(--color-primary-dark);padding:2px 4px;border-radius:3px;">.in-view</code> com stagger de 130ms entre filhos.</div>
+      </div>
+      <div class="doc-card">
+        <div class="doc-card-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </div>
+        <div class="doc-card-title">Hero Parallax</div>
+        <div class="doc-card-desc">O <code style="font-family:monospace;font-size:12px;background:rgba(196,164,124,0.10);color:var(--color-primary-dark);padding:2px 4px;border-radius:3px;">.hero-bg</code> se move em ±60px à medida que o hero atravessa o viewport. Usa fórmula baseada em <em>progress</em> (0→1) para evitar offsets gigantes quando a seção está longe do viewport.</div>
+      </div>
+    </div>
+
+    <h3 class="doc-h3">Como adicionar reveal em novas seções</h3>
+    <div class="code-block" style="margin-bottom:var(--space-6);">
+<pre><span class="code-comment">/* CSS: os estados são controlados pelas classes */</span>
+.will-reveal {
+  opacity: 0;
+  transform: translateY(38px);
+  transition: opacity 0.75s cubic-bezier(0,0,0.2,1),
+              transform 0.75s cubic-bezier(0,0,0.2,1);
+}
+.will-reveal.in-view { opacity: 1; transform: none; }
+
+<span class="code-comment">/* JS: adicione a seção ao sectionMap */</span>
+var sectionMap = {
+  <span class="code-val">'minha-secao'</span>: function(s) {
+    stagger(Array.from(s.querySelectorAll('.meu-card')), 0);
+  }
+};
+<span class="code-comment">/* O observer detecta automaticamente via id="#minha-secao" */</span></pre>
+    </div>
+
+    <h3 class="doc-h3">Curvas de Easing disponíveis</h3>
+    <table class="doc-table">
+      <thead><tr><th>Token</th><th>Curva</th><th>Uso</th></tr></thead>
+      <tbody>
+        <tr><td><code>--ease-default</code></td><td>cubic-bezier(0.4, 0, 0.2, 1)</td><td>Transições gerais de UI</td></tr>
+        <tr><td><code>--ease-out</code></td><td>cubic-bezier(0, 0, 0.2, 1)</td><td>Elementos entrando na tela</td></tr>
+        <tr><td><code>--ease-in</code></td><td>cubic-bezier(0.4, 0, 1, 1)</td><td>Elementos saindo da tela</td></tr>
+        <tr><td><code>--ease-bounce</code></td><td>cubic-bezier(0.34, 1.56, 0.64, 1)</td><td>Feedback lúdico, confirmações</td></tr>
+      </tbody>
+    </table>
+
+    <table class="doc-table">
+      <thead><tr><th>Token</th><th>Valor</th><th>Uso</th></tr></thead>
+      <tbody>
+        <tr><td><code>--duration-fast</code></td><td>150ms</td><td>Hover, focus rings, tooltips</td></tr>
+        <tr><td><code>--duration-normal</code></td><td>250ms</td><td>Modais, dropdowns, cards</td></tr>
+        <tr><td><code>--duration-slow</code></td><td>400ms</td><td>Barras de progresso, skeletons</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- GLASSMORPHISM -->
+  <section class="ds-section" id="docs-glass">
+    <h2 class="doc-h2">🔮 Glassmorphism</h2>
+    <p class="doc-p">O glassmorphism é aplicado em sete componentes do sistema. Para que o efeito seja visível, o elemento precisa ter conteúdo ou cor diferente <em>atrás</em> dele. Em fundos lisos, o blur é menos perceptível — prefira usar sobre imagens ou gradientes.</p>
+
+    <div class="doc-callout info">
+      <span class="doc-callout-icon">ℹ️</span>
+      <span><code style="font-family:monospace;font-size:12px;">backdrop-filter</code> exige que o elemento tenha fundo semi-transparente (<code style="font-family:monospace;font-size:12px;">rgba</code>). Fundo sólido opaco cancela o efeito.</span>
+    </div>
+
+    <table class="doc-table">
+      <thead><tr><th>Componente</th><th>Background</th><th>Blur</th><th>Notas</th></tr></thead>
+      <tbody>
+        <tr><td>Navegação (<code>.nav-demo</code>)</td><td>rgba(24,14,7, 0.55)</td><td>16px</td><td>Maior blur — simula barra flutuante</td></tr>
+        <tr><td>Modal Scrim (<code>.modal-scrim</code>)</td><td>rgba(24,14,7, 0.55)</td><td>10px</td><td>Desfoça conteúdo atrás do overlay</td></tr>
+        <tr><td>Cards (<code>.card-demo</code>)</td><td>rgba(255,255,255, 0.55)</td><td>12px</td><td>Mais visível sobre imagens</td></tr>
+        <tr><td>Empty State (<code>.empty-state</code>)</td><td>rgba(245,243,239, 0.55)</td><td>10px</td><td>—</td></tr>
+        <tr><td>Pricing Cards (<code>.pricing-card</code>)</td><td>rgba(245,243,239, 0.55)</td><td>12px</td><td>—</td></tr>
+        <tr><td>CTA Stats (<code>.cta-stat</code>)</td><td>rgba(196,164,124, 0.18)</td><td>14px</td><td>Sobre fundo escuro — efeito bem visível</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="doc-h3">Template para novo componente com glass</h3>
+    <div class="code-block" style="margin-bottom:var(--space-6);">
+<pre>.meu-componente-glass {
+  background: rgba(245, 243, 239, 0.55); <span class="code-comment">/* 55% opacidade */</span>
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);   <span class="code-comment">/* Safari */</span>
+  border: 1px solid rgba(196, 164, 124, 0.20); <span class="code-comment">/* borda gold sutil */</span>
+  border-radius: var(--radius-lg);
+}
+
+<span class="code-comment">/* Variante escura */</span>
+.meu-componente-glass.dark {
+  background: rgba(24, 14, 7, 0.55);
+  border-color: rgba(196, 164, 124, 0.25);
+}</pre>
+    </div>
+
+    <div class="doc-callout warn">
+      <span class="doc-callout-icon">⚠️</span>
+      <span><strong>Performance:</strong> Não aplique <code style="font-family:monospace;font-size:12px;">backdrop-filter</code> em listas com dezenas de itens renderizados simultaneamente (tabelas longas, feeds). Prefira aplicar apenas em overlays e elementos de UI estáticos.</span>
+    </div>
+  </section>
+
+  <!-- ACESSIBILIDADE -->
+  <section class="ds-section" id="docs-a11y">
+    <h2 class="doc-h2">♿ Acessibilidade</h2>
+    <p class="doc-p">O RCM DS segue as diretrizes <strong>WCAG 2.1 Nível AA</strong>. Todos os componentes foram projetados com foco acessível e contraste adequado.</p>
+
+    <div class="doc-grid-2">
+      <div class="card">
+        <h3 class="doc-h3" style="margin-top:0;">Checklist de implementação</h3>
+        <ul class="doc-checklist">
+          <li>
+            <span class="doc-check"><svg width="10" height="10" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>
+            Todos os inputs possuem <code style="font-family:monospace;font-size:11px;">label</code> associado via <code style="font-family:monospace;font-size:11px;">for/id</code>
+          </li>
+          <li>
+            <span class="doc-check"><svg width="10" height="10" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>
+            Botões de ícone possuem <code style="font-family:monospace;font-size:11px;">aria-label</code> descritivo
+          </li>
+          <li>
+            <span class="doc-check"><svg width="10" height="10" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>
+            Modais usam <code style="font-family:monospace;font-size:11px;">role="dialog"</code> + <code style="font-family:monospace;font-size:11px;">aria-modal="true"</code>
+          </li>
+          <li>
+            <span class="doc-check"><svg width="10" height="10" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>
+            Alertas de erro usam <code style="font-family:monospace;font-size:11px;">role="alert"</code>
+          </li>
+          <li>
+            <span class="doc-check"><svg width="10" height="10" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>
+            Links de navegação com estado ativo usam <code style="font-family:monospace;font-size:11px;">aria-current="page"</code>
+          </li>
+          <li>
+            <span class="doc-check"><svg width="10" height="10" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>
+            Focus ring visível em todos os elementos interativos (ring gold 2px)
+          </li>
+          <li>
+            <span class="doc-check"><svg width="10" height="10" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>
+            Contraste mínimo 4.5:1 para texto sobre fundo (ouro sobre escuro = 5.2:1 ✓)
+          </li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 class="doc-h3" style="margin-top:0;">Animações e Motion</h3>
+        <p class="doc-p">A preferência <code style="font-family:monospace;font-size:12px;">prefers-reduced-motion: reduce</code> do sistema operacional deve ser respeitada em contextos de produto real:</p>
+        <div class="code-block" style="font-size:12px;">
+<pre>@media (prefers-reduced-motion: reduce) {
+  .will-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}</pre>
+        </div>
+        <div class="doc-callout tip" style="margin-top:var(--space-4);">
+          <span class="doc-callout-icon">💡</span>
+          <span>Esta documentação desativa o check de <code style="font-family:monospace;font-size:11px;">prefers-reduced-motion</code> para exibir os efeitos. No produto final, reative.</span>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="doc-h3">Contrastes de Cor</h3>
+    <table class="doc-table">
+      <thead><tr><th>Combinação</th><th>Razão</th><th>WCAG AA (4.5:1)</th><th>WCAG AAA (7:1)</th></tr></thead>
+      <tbody>
+        <tr><td>Gold (#C4A47C) sobre Escuro (#180E07)</td><td>5.2 : 1</td><td style="color:var(--color-success)">✓ Aprovado</td><td style="color:var(--color-warning)">✗ Reprovado</td></tr>
+        <tr><td>Off-white (#EEECE8) sobre Escuro (#180E07)</td><td>14.1 : 1</td><td style="color:var(--color-success)">✓ Aprovado</td><td style="color:var(--color-success)">✓ Aprovado</td></tr>
+        <tr><td>Escuro (#180E07) sobre Off-white (#EEECE8)</td><td>14.1 : 1</td><td style="color:var(--color-success)">✓ Aprovado</td><td style="color:var(--color-success)">✓ Aprovado</td></tr>
+        <tr><td>Muted (#7A6755) sobre Surface (#F5F3EF)</td><td>4.6 : 1</td><td style="color:var(--color-success)">✓ Aprovado</td><td style="color:var(--color-warning)">✗ Reprovado</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- FRAMEWORKS -->
+  <section class="ds-section" id="docs-frameworks">
+    <h2 class="doc-h2">⚙️ Integração com Frameworks</h2>
+    <p class="doc-p">O Design System é agnóstico de framework — usa apenas CSS Custom Properties e JS vanilla. As instruções abaixo mostram como integrar nos principais contextos.</p>
+
+    <div class="doc-grid-3">
+      <div class="doc-card">
+        <div class="doc-card-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <div class="doc-card-title">React / Next.js</div>
+        <div class="doc-card-desc">Importe o CSS no <code style="font-family:monospace;font-size:11px;">_app.tsx</code> ou no layout raiz. Use classes diretamente no JSX via <code style="font-family:monospace;font-size:11px;">className</code>.</div>
+      </div>
+      <div class="doc-card">
+        <div class="doc-card-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/></svg>
+        </div>
+        <div class="doc-card-title">Vue / Nuxt</div>
+        <div class="doc-card-desc">Importe no <code style="font-family:monospace;font-size:11px;">nuxt.config.ts</code> via <code style="font-family:monospace;font-size:11px;">css: ['~/assets/rcm-tokens.css']</code>. O IntersectionObserver deve ser iniciado em <code style="font-family:monospace;font-size:11px;">onMounted</code>.</div>
+      </div>
+      <div class="doc-card">
+        <div class="doc-card-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <div class="doc-card-title">Angular</div>
+        <div class="doc-card-desc">Adicione ao array <code style="font-family:monospace;font-size:11px;">styles</code> no <code style="font-family:monospace;font-size:11px;">angular.json</code>. O scroll-reveal pode ser encapsulado em um <code style="font-family:monospace;font-size:11px;">Directive</code>.</div>
+      </div>
+    </div>
+
+    <h3 class="doc-h3">React — Exemplo de componente</h3>
+    <div class="code-block" style="margin-bottom:var(--space-6);">
+<pre><span class="code-comment">// components/RcmButton.tsx</span>
+type Variant = <span class="code-val">'primary'</span> | <span class="code-val">'outline'</span> | <span class="code-val">'outline-light'</span> | <span class="code-val">'ghost'</span>;
+
+interface Props {
+  variant?: Variant;
+  children: React.ReactNode;
+  onClick?: () => void;
+  disabled?: boolean;
+}
+
+export function RcmButton({ variant = <span class="code-val">'primary'</span>, children, onClick, disabled }: Props) {
+  return (
+    &lt;button
+      className={<span class="code-val">`btn btn-${variant}`</span>}
+      onClick={onClick}
+      disabled={disabled}
+      aria-disabled={disabled}
+    &gt;
+      {children}
+    &lt;/button&gt;
+  );
+}</pre>
+    </div>
+
+    <h3 class="doc-h3">Vue 3 — IntersectionObserver no Composable</h3>
+    <div class="code-block" style="margin-bottom:var(--space-6);">
+<pre><span class="code-comment">// composables/useScrollReveal.ts</span>
+import { onMounted, onUnmounted, Ref } from <span class="code-val">'vue'</span>;
+
+export function useScrollReveal(sectionRef: Ref&lt;HTMLElement | null&gt;, selector: string) {
+  let observer: IntersectionObserver;
+  onMounted(() =&gt; {
+    const el = sectionRef.value;
+    if (!el) return;
+    el.querySelectorAll&lt;HTMLElement&gt;(selector).forEach(child =&gt; {
+      child.classList.add(<span class="code-val">'will-reveal'</span>);
+    });
+    observer = new IntersectionObserver(entries =&gt; {
+      entries.forEach((e, i) =&gt; {
+        if (e.isIntersecting) {
+          setTimeout(() =&gt; e.target.classList.add(<span class="code-val">'in-view'</span>), i * 130);
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    observer.observe(el);
+  });
+  onUnmounted(() =&gt; observer?.disconnect());
+}</pre>
+    </div>
+  </section>
+
+  <!-- CONVENÇÕES -->
+  <section class="ds-section" id="docs-conventions">
+    <h2 class="doc-h2">📐 Convenções de Código</h2>
+
+    <h3 class="doc-h3">Nomenclatura de Classes CSS</h3>
+    <p class="doc-p">O sistema usa uma variação de BEM simplificada: <code style="font-family:monospace;font-size:12px;background:rgba(196,164,124,0.10);color:var(--color-primary-dark);padding:2px 6px;border-radius:4px;">bloco</code>, <code style="font-family:monospace;font-size:12px;background:rgba(196,164,124,0.10);color:var(--color-primary-dark);padding:2px 6px;border-radius:4px;">bloco-elemento</code> e <code style="font-family:monospace;font-size:12px;background:rgba(196,164,124,0.10);color:var(--color-primary-dark);padding:2px 6px;border-radius:4px;">bloco.modificador</code>.</p>
+
+    <table class="doc-table">
+      <thead><tr><th>Padrão</th><th>Exemplo</th><th>Uso</th></tr></thead>
+      <tbody>
+        <tr><td>Bloco</td><td><code>.card</code>, <code>.btn</code>, <code>.input</code></td><td>Componente raiz autônomo</td></tr>
+        <tr><td>Elemento</td><td><code>.card-body</code>, <code>.btn-icon</code></td><td>Parte interna do bloco</td></tr>
+        <tr><td>Modificador (classe adicional)</td><td><code>.btn.btn-primary</code>, <code>.card.featured</code></td><td>Variante visual</td></tr>
+        <tr><td>Estado JS</td><td><code>.in-view</code>, <code>.active</code>, <code>.hero-visible</code></td><td>Adicionado por JavaScript</td></tr>
+        <tr><td>Utilitário</td><td><code>.will-reveal</code>, <code>.copyable</code></td><td>Comportamento transversal</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="doc-h3">Organização do CSS</h3>
+    <div class="code-block" style="margin-bottom:var(--space-6);">
+<pre><span class="code-comment">/* Ordem recomendada de declarações dentro de um seletor */</span>
+.componente {
+  <span class="code-comment">/* 1. Posicionamento */</span>
+  position: relative;
+  z-index: var(--z-base);
+
+  <span class="code-comment">/* 2. Box model */</span>
+  display: flex;
+  width: 100%;
+  padding: var(--space-4);
+  margin-bottom: var(--space-6);
+
+  <span class="code-comment">/* 3. Tipografia */</span>
+  font-family: var(--font-brand);
+  font-size: var(--text-base);
+  color: var(--color-text-primary);
+
+  <span class="code-comment">/* 4. Visual */</span>
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+
+  <span class="code-comment">/* 5. Interação */</span>
+  cursor: pointer;
+  transition: box-shadow var(--duration-fast) var(--ease-out);
+}</pre>
+    </div>
+
+    <h3 class="doc-h3">Boas Práticas</h3>
+    <div class="doc-do-dont">
+      <div class="doc-do">
+        <div class="doc-do-label">✓ Use tokens para tudo</div>
+        <p>Espaçamento, cores e radii sempre via variável</p>
+        <code>padding: var(--space-4);
+color: var(--color-primary);
+border-radius: var(--radius-lg);</code>
+      </div>
+      <div class="doc-dont">
+        <div class="doc-dont-label">✗ Evite valores literais</div>
+        <p>Literais quebram a consistência e o tema futuro</p>
+        <code>padding: 16px;
+color: #C4A47C;
+border-radius: 12px;</code>
+      </div>
+    </div>
+
+    <div class="doc-do-dont">
+      <div class="doc-do">
+        <div class="doc-do-label">✓ Mobile-first</div>
+        <p>Escreva o estilo base para mobile, depois sobrescreva para desktop</p>
+        <code>.grid { grid-template-columns: 1fr; }
+@media (min-width: 900px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+}</code>
+      </div>
+      <div class="doc-dont">
+        <div class="doc-dont-label">✗ Desktop-first com override</div>
+        <p>Dificulta manutenção e tende a criar seletores muito específicos</p>
+        <code>.grid { grid-template-columns: 1fr 1fr; }
+@media (max-width: 899px) {
+  .grid { grid-template-columns: 1fr; }
+}</code>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHANGELOG -->
+  <section class="ds-section" id="docs-changelog">
+    <h2 class="doc-h2">📋 Changelog</h2>
+    <p class="doc-p">Histórico de versões e mudanças do RCM Design System.</p>
+
+    <div class="card">
+      <div class="doc-changelog">
+        <div class="doc-cl-entry">
+          <div class="doc-cl-meta">
+            <div class="doc-cl-version">v1.1.0</div>
+            <div class="doc-cl-date">Jun 2026</div>
+            <span class="doc-cl-tag new">New</span>
+          </div>
+          <div class="doc-cl-items">
+            <ul>
+              <li>Glassmorphism aplicado em 6 componentes (nav, modal, cards, empty-state, pricing, CTA stats)</li>
+              <li>Sistema de scroll-reveal via IntersectionObserver com stagger configurável</li>
+              <li>Hero Section atualizada: logo SVG, parallax corrigido (fórmula por progresso), line-height aumentado</li>
+              <li>Seção de Documentação completa para desenvolvedores adicionada ao Design System</li>
+              <li>Animações de entrada para Modal, Estado Vazio, Pricing e CTA Banner</li>
+            </ul>
+          </div>
+        </div>
+        <div class="doc-cl-entry">
+          <div class="doc-cl-meta">
+            <div class="doc-cl-version">v1.0.0</div>
+            <div class="doc-cl-date">Jan 2026</div>
+            <span class="doc-cl-tag new">New</span>
+          </div>
+          <div class="doc-cl-items">
+            <ul>
+              <li>Design System inicial com 105 CSS Custom Properties</li>
+              <li>28 componentes documentados: Botões, Inputs, Cards, Badges, Alertas, Avatares, Progress, Navegação, Tabela, Chips, Galeria, Hero, KPI Dashboard, Modal, Stepper, Timeline, Pipeline, Estado Vazio, Pricing, CTA Banner, CSS Variables</li>
+              <li>Tipografia Sharp Sans com 6 pesos (Light → Bold)</li>
+              <li>Paleta de cores brand: Gold (#C4A47C), Marrom (#5A2E0A), Escuro (#180E07)</li>
+              <li>Grid de espaçamento base 4px (space-1 a space-24)</li>
+              <li>Sistema de sombras (xs → 2xl)</li>
+              <li>Motion tokens: 3 durações × 4 curvas de easing</li>
+            </ul>
+          </div>
+        </div>
+        <div class="doc-cl-entry">
+          <div class="doc-cl-meta">
+            <div class="doc-cl-version">Roadmap</div>
+            <div class="doc-cl-date">Q3 2026</div>
+            <span class="doc-cl-tag fix">Planned</span>
+          </div>
+          <div class="doc-cl-items">
+            <ul>
+              <li>Dark Mode completo via classe <code style="font-family:monospace;font-size:12px;">[data-theme="dark"]</code> no :root</li>
+              <li>Biblioteca de componentes React publicada via npm</li>
+              <li>Storybook com todos os componentes e suas variantes</li>
+              <li>Tokens exportados em formato Figma Variables / Style Dictionary</li>
+              <li>Testes de acessibilidade automatizados com axe-core</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<script>
+// Active nav on scroll
+const sections = document.querySelectorAll('.ds-section[id]');
+const navItems = document.querySelectorAll('.nav-item[href]');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navItems.forEach(item => {
+        item.classList.remove('active');
+        if (item.getAttribute('href') === '#' + id) {
+          item.classList.add('active');
+        }
+      });
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+
+sections.forEach(s => observer.observe(s));
+
+// Copy CSS
+function copyCSS() {
+  const pre = document.getElementById('cssCode');
+  const text = pre.innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = 'Copiado ✓';
+    btn.style.color = 'var(--color-success)';
+    btn.style.borderColor = 'var(--color-success)';
+    setTimeout(() => {
+      btn.textContent = 'Copiar CSS';
+      btn.style.color = '';
+      btn.style.borderColor = '';
+    }, 2000);
+  });
+}
+
+// Smooth scroll for nav
+navItems.forEach(item => {
+  item.addEventListener('click', (e) => {
+    const href = item.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      e.preventDefault();
+      document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+});
+
+// Hero entrance animation — IntersectionObserver triggers .hero-visible when section enters viewport
+// NOTE: no prefers-reduced-motion gate so the animation always plays in this design-system demo
+(function () {
+  const heroDemo = document.querySelector('.hero-demo');
+  if (!heroDemo) return;
+  const io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('hero-visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  io.observe(heroDemo);
+})();
+
+// Hero parallax — progress-based formula avoids large offsets when hero is off-screen
+(function () {
+  const heroDemo = document.querySelector('.hero-demo');
+  const heroBg   = document.querySelector('.hero-bg');
+  if (!heroDemo || !heroBg) return;
+  let ticking = false;
+  const updateParallax = function () {
+    const rect = heroDemo.getBoundingClientRect();
+    const vh   = window.innerHeight;
+    // progress: 0 when hero bottom enters view, 1 when hero top exits view
+    const travel  = vh + rect.height;
+    const progress = (vh - rect.top) / travel; // 0→1 as hero scrolls through viewport
+    const clampedProgress = Math.min(1, Math.max(0, progress));
+    // map to ±60px range: at 0.5 (center) offset=0, extremes=±60
+    const offset = (clampedProgress - 0.5) * 120;
+    heroBg.style.transform = 'translate3d(0,' + offset + 'px,0)';
+    ticking = false;
+  };
+  const onScroll = function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(updateParallax); }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  updateParallax();
+})();
+
+// Scroll-reveal for Modal, Empty-state, Pricing and CTA sections
+(function () {
+  var STAGGER = 130; // ms between each child
+
+  function stagger(elements, baseDelay) {
+    elements.forEach(function (el, i) {
+      setTimeout(function () { el.classList.add('in-view'); }, baseDelay + i * STAGGER);
+    });
+  }
+
+  // Mark elements hidden via JS (no-JS users still see content)
+  function markHidden(selector) {
+    document.querySelectorAll(selector).forEach(function (el) {
+      el.classList.add('will-reveal');
+    });
+  }
+  markHidden('.modal-demo .modal-box');
+  markHidden('.empty-state');
+  markHidden('.pricing-card');
+  markHidden('.cta-eyebrow, .cta-title, .cta-sub, .cta-actions, .cta-stat');
+
+  var sectionMap = {
+    modal:   function (s) { stagger(Array.from(s.querySelectorAll('.modal-box')), 0); },
+    empty:   function (s) { stagger(Array.from(s.querySelectorAll('.empty-state')), 0); },
+    pricing: function (s) { stagger(Array.from(s.querySelectorAll('.pricing-card')), 0); },
+    cta:     function (s) { stagger(Array.from(s.querySelectorAll('.cta-eyebrow, .cta-title, .cta-sub, .cta-actions, .cta-stat')), 0); }
+  };
+
+  var sectionObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var fn = sectionMap[e.target.id];
+      if (fn) { fn(e.target); sectionObserver.unobserve(e.target); }
+    });
+  }, { threshold: 0.10 });
+
+  Object.keys(sectionMap).forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) sectionObserver.observe(el);
+  });
+})();
+
+// Copy component code on hover (Task 4)
+(function setupCopyComponentButtons() {
+  const COPY_ICON = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
+  const DEFAULT_LABEL = '<span>Copiar código</span>';
+
+  // De-indent a multi-line snippet by stripping the common leading whitespace.
+  const tidy = (raw) => {
+    let s = raw.replace(/\r\n/g, '\n').replace(/^\n+|\s+$/g, '');
+    const lines = s.split('\n');
+    let min = Infinity;
+    lines.forEach(line => {
+      if (line.trim() === '') return;
+      const m = line.match(/^[ \t]*/)[0].length;
+      if (m < min) min = m;
+    });
+    if (min === Infinity) min = 0;
+    return lines.map(line => line.slice(min)).join('\n').trim();
+  };
+
+  document.querySelectorAll('.ds-section').forEach(section => {
+    // Skip the CSS Variables section (has its own button) and all docs-* sections
+    if (section.id === 'css-vars') return;
+    if (section.id.startsWith('docs-')) return;
+
+    Array.prototype.forEach.call(section.children, child => {
+      if (child.classList.contains('section-header')) return;
+
+      child.classList.add('copyable');
+
+      const btn = document.createElement('button');
+      btn.className = 'copy-code-btn';
+      btn.type = 'button';
+      btn.innerHTML = COPY_ICON + DEFAULT_LABEL;
+
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        const clone = child.cloneNode(true);
+        clone.querySelectorAll('.copy-code-btn').forEach(b => b.remove());
+        clone.classList.remove('copyable');
+        const code = tidy(clone.outerHTML);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(() => {
+            btn.classList.add('copied');
+            btn.innerHTML = COPY_ICON + '<span>Copiado ✓</span>';
+            setTimeout(() => {
+              btn.classList.remove('copied');
+              btn.innerHTML = COPY_ICON + DEFAULT_LABEL;
+            }, 1600);
+          }).catch(() => {});
+        }
+      });
+
+      child.appendChild(btn);
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

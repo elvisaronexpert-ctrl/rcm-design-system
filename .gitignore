@@ -1,0 +1,33 @@
+# Arquivos temporários
+*.tmp
+~*.tmp
+
+# Arquivos de backup gerados automaticamente
+brand-design-system.backup-*.html
+
+# Arquivos Adobe / design pesados
+*.ai
+*.fig
+
+# Documentos Office pesados
+*.pptx
+*.docx
+
+# PDFs (manuais e briefings)
+*.pdf
+
+# Vídeos
+*.mp4
+*.mov
+
+# Fotos de stock (não fazem parte do design system)
+*unsplash*
+*piwnicki*
+*czerwinski*
+*oroni*
+*swinnen*
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
